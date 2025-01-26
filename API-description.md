@@ -402,21 +402,39 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: We will be using Redis in PRMS.
+:pencil2: 
 
-## API Short-Overview:
-Quick data retrieval and caching functions of **Redis** operate through its **in-memory data store system**. The system acts as a temporary data store that enhances performance when accessing patient information. However, it does not store actual records directly.
+## Health API (FHIR - Fast Healthcare Interoperability Resources)
 
-## Functionality:
-- **Fast Access**: Caching patient data for quick retrieval.
-- **Session Management**: Managing user sessions securely.
-- **Data Expiry**: Processing of an automatic mechanism that expires aged cached data to maintain system freshness.
+**API Overview:**  
+As a standard API for healthcare data exchange FHIR enables wide adoption in order to enhance health systems interoperability. This interface provides RESTful functionality which enables users to control healthcare data including patient information together with medication records and clinic data.
 
-## API Type:
-**REST API** with Redis as a caching layer to optimize data retrieval.
+**Functionality Provided:**
 
-## Example Client:
-A healthcare application utilizes Redis to store patient data, resulting in faster system response times when conducting searches. When data is not present in Redis storage, it initiates a main database query to retrieve and persist data for client return. Redis installation into PRMS causes both a decrease in database resource utilization and quicker database responses, though it doesn't eliminate standard clinical record handling through PRMS.
+- **Patient Information:**  
+  - Retrieving patient records (`GET /Patient/{id}`)
+  - Creating new records (`POST /Patient`)
+  - Updating records (`PUT /Patient/{id}`)
+  - Deleting records (`DELETE /Patient/{id}`)
+  
+- **Clinical Data:**  
+  - Retrieving and manage encounter, condition, and medication details.
+
+- **Search:**  
+  - Searching for patients and clinical records based on various criteria (`GET /Patient?name={name}`).
+
+**API Type:**  
+The FHIR system works as a CRUD REST API which performs basic HTTP methods on healthcare resources. The CRUD REST API enables create, read, update and delete operations for healthcare resources including patient records and clinical data through GET POST PUT DELETE HTTP requests. Standard RESTful principles underpin its operation while it dispenses with RPC functionality to provide easy consumption across multiple clients.
+
+**Example Client:**  
+
+A hospital information management system uses the FHIR API to:
+- Create and update patient records via `POST /Patient` and `PUT /Patient/{id}`.
+- Retrieve patient information (`GET /Patient/{id}`) and encounter history.
+- Search for patients based on name or other attributes.
+
+**Justification for API Type:**  
+Using RESTful architecture allows FHIR to handle standard web services because resources maintain distinctive URLs for individual identification alongside matching HTTP verbs for operations. The framework handles create-read-update-delete operations through its HTTP architecture which maintains standard conformity and easy system integration.
 
 ---
 
@@ -425,6 +443,7 @@ A healthcare application utilizes Redis to store patient data, resulting in fast
 
 ---
 - **For formatting according to Github.**
+- *For drawing diagram according to our concept.*
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
