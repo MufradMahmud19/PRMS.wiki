@@ -179,7 +179,7 @@ Quick data retrieval and caching functions of **Redis** operate through its **in
 - **Data Expiry**: Processes an automatic mechanism that expires aged cached data to maintain system freshness.
 
 ## API Type:
-**Pure REST API** with Redis as a caching layer to optimize data retrieval.
+**REST API** with Redis as a caching layer to optimize data retrieval.
 
 ## Example Client:
 A healthcare application utilizes Redis to store patient data, resulting in faster system response times when conducting searches. When data is not present in Redis storage, it initiates a main database query to retrieve and persist data for client return. Redis installation into PRMS causes both a decrease in database resource utilization and quicker database responses, though it doesn't eliminate standard clinical record handling through PRMS.
