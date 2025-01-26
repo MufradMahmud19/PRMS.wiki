@@ -60,7 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *API  descriptions are  here*
+:pencil2: 
+
+*API  descriptions are  here*
 
 ## Patient APIs
 
