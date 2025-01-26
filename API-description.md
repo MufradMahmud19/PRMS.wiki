@@ -174,9 +174,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 Quick data retrieval and caching functions of **Redis** operate through its **in-memory data store system**. The system acts as a temporary data store that enhances performance when accessing patient information. However, it does not store actual records directly.
 
 ## Functionality:
-- **Fast Access**: Caches patient data for quick retrieval.
-- **Session Management**: Manages user sessions securely.
-- **Data Expiry**: Processes an automatic mechanism that expires aged cached data to maintain system freshness.
+- **Fast Access**: Cacheing patient data for quick retrieval.
+- **Session Management**: Managing user sessions securely.
+- **Data Expiry**: Processing of an automatic mechanism that expires aged cached data to maintain system freshness.
 
 ## API Type:
 **REST API** with Redis as a caching layer to optimize data retrieval.
