@@ -60,10 +60,47 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *API Description*
+:pencil2: *API  descriptions are  here*
 
----
-##Patient Visit History APIs
+## Patient APIs
+
+### 1. Create a New Patient
+**POST** `/patients`
+
+**Description:** Creates a new patient record .
+
+### 2. Retrieve All Patients
+**GET** `/patients`
+
+**Description:** Retrieves a list of all patient records.
+
+### 3. Retrieve a Specific Patient
+**GET** `/patients/{pk}`
+
+**Description:** Retrieves a specific patient record by primary key.
+
+**Path Parameter:**
+- `pk`: (string) Primary key of the patient.
+
+### 4. Delete a Patient Record
+**DELETE** `/patients/{pk}`
+
+**Description:** Deletes a specific patient record by primary key.
+
+**Path Parameter:**
+- `pk`: (string) Primary key of the patient.
+
+### 5. Search for Patients
+**GET** `/search/{value}`
+
+**Description:** Searches for patient records in Redis using a key:value format.
+
+**Path Parameter:**
+- `value`: (string) The key-value pair to search for in the format `key:value`.
+
+
+
+## Patient Visit History APIs
 
 ### 1. Create a New Patient Visit
 **POST** `/patient_visit`
@@ -72,7 +109,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 **Request Body:**
 - `id`: Patient ID.
-- Additional fields like `gender_code`, `visit_date`, `doctor_id`, `diagnosis`, `prescription_id`, etc.
+- Additional fields like `gender_code`, `visit_date`, `doctor_id`, `diagnosis`, `prescription_id`, etc will be recived from (/patients/{pk}).
 
 ### 2. Get Patient Visit History by Patient ID
 **GET** `/patient_visit/{patient_id}`
@@ -99,6 +136,163 @@ A really short version of an overview for the RESTful Web API could be:
 
 **Path Parameter:**
 - `pk`: Primary key of the patient visit record.
+
+
+
+## Prescription APIs
+
+### 1. Create a New Prescription
+**POST** `/prescription/`
+
+**Description:** Creates a new prescription record.
+
+**Request Body:** Prescription details including `drug_name`, `power`, `duration`, etc.
+
+### 2. Get a Prescription by ID
+**GET** `/prescription/{prescription_id}`
+
+**Description:** Retrieves a prescription record by its ID.
+
+**Path Parameter:**
+- `prescription_id`: ID of the prescription.
+
+### 3. Update a Prescription
+**PUT** `/prescription/{pk}`
+
+**Description:** Updates an existing prescription record.
+
+**Path Parameter:**
+- `pk`: Primary key of the prescription.
+
+**Request Body:** Updated prescription details.
+
+### 4. Delete a Prescription
+**DELETE** `/prescription/{pk}`
+
+**Description:** Deletes a specific prescription record.
+
+**Path Parameter:**
+- `pk`: Primary key of the prescription.
+
+
+## Report Management API
+
+### Endpoints
+
+### 1. Create a New Report
+**POST** `/reports`
+
+**Description:** Creates a new report record.
+
+### 2. Retrieve All Reports
+**GET** `/reports`
+
+**Description:** Retrieves a list of all reports.
+
+### 3. Retrieve a Specific Report
+**GET** `/reports/{report_id}`
+
+**Description:** Retrieves a specific report by its unique ID.
+
+**Path Parameter:**
+- `report_id`: (string) Unique identifier of the report.
+
+### 4. Retrieve All Records for a Specific Patient
+**GET** `/reports/patient/{patient_id}`
+
+**Description:** Retrieves all reports associated with a specific patient ID.
+
+**Path Parameter:**
+- `patient_id`: (string) Unique identifier of the patient.
+
+### 5. Retrieve All Reports Within a Certain Timeline
+**GET** `/reports/timeline`
+
+**Description:** Retrieves all reports created within a specific time range.
+
+**Query Parameters:**
+- `start_date` (string, required): Start date in YYYY-MM-DD format.
+- `end_date` (string, required): End date in YYYY-MM-DD format.
+
+### 6. Retrieve Reports for a Single Patient Within a Specific Timeline
+**GET** `/reports/patient/{patient_id}/timeline`
+
+**Description:** Retrieves reports for a specific patient within a given time range.
+
+**Path Parameter:**
+- `patient_id`: (string) Unique identifier of the patient.
+
+**Query Parameters:**
+- `start_date` (string, required): Start date in YYYY-MM-DD format.
+- `end_date` (string, required): End date in YYYY-MM-DD format.
+
+### 7. Delete a Report
+**DELETE** `/reports/{report_id}`
+
+**Description:** Deletes a specific report by its unique ID.
+
+**Path Parameter:**
+- `report_id`: (string) Unique identifier of the report to delete.
+
+### 8. Search for Reports
+**GET** `/reports/search/{query}`
+
+**Description:** Searches for reports based on specific criteria.
+
+**Path Parameter:**
+- `query`: (string) Search query (e.g., `title:Annual` or `status:published`).
+
+## User Management API
+
+### 1. User Sign Up
+**POST** `/auth/signup`
+
+**Description:** Registers a new user in the system.
+
+### 2. User Login
+**POST** `/auth/login`
+
+**Description:** Authenticates a user and returns an access token.
+
+### 3. Refresh Token
+**POST** `/auth/refresh`
+
+**Description:** Refreshes the access token using a valid refresh token.
+
+### 4. Logout
+**POST** `/auth/logout`
+
+**Description:** Logs out the user and invalidates the tokens.
+
+### 5. Validate Token
+**POST** `/auth/validate`
+
+**Description:** Validates the access token and extracts user details.
+
+### 6. Get User Details
+**GET** `/auth/user/{user_id}`
+
+**Description:** Retrieves details of a specific user.
+
+**Path Parameter:**
+- `user_id`: (string) Unique identifier of the user.
+
+### 7. Delete User
+**DELETE** `/auth/user/{user_id}`
+
+**Description:** Deletes a specific user from the system.
+
+**Path Parameter:**
+- `user_id`: (string) Unique identifier of the user.
+
+### 8. Update User Information
+**PUT** `/auth/user/{user_id}`
+
+**Description:** Updates user information in the system.
+
+**Path Parameter:**
+- `user_id`: (string) Unique identifier of the user.
+
 
 
 ## Main concepts and relations
