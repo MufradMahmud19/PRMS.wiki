@@ -200,5 +200,3 @@ A healthcare application utilizes Redis to store patient data, resulting in fast
 |||| 
 |||| 
 |Related Work|Mufrad Mahmud|30-40 minutes| 
-|||| 
-|||| 
