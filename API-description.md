@@ -475,11 +475,11 @@ Using RESTful architecture allows FHIR to handle standard web services because r
 ## Use of AI
 
 ---
-- **For formatting according to Github.**
-- **For drawing diagram according to our concept.**
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+- **For formatting according to Github.**
+- **For drawing diagram according to our concept.**
 ---
 
 
@@ -488,4 +488,4 @@ Using RESTful architecture allows FHIR to handle standard web services because r
 |:------: |:----------:|:----------------:|
 |API Management|Md. Noman|1,45 hours| 
 |API Design, Diagram|Siraj Us Salekin|1,30 hours| 
-|Related Work, Wiki Creation, Github Management|Mufrad Mahmud|2,30 hours| 
+|Related Work, Wiki Creation, Github Management|Mufrad Mahmud|2,45 hours| 
