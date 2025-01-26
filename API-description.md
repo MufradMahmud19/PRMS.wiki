@@ -174,7 +174,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 Quick data retrieval and caching functions of **Redis** operate through its **in-memory data store system**. The system acts as a temporary data store that enhances performance when accessing patient information. However, it does not store actual records directly.
 
 ## Functionality:
-- **Fast Access**: Cacheing patient data for quick retrieval.
+- **Fast Access**: Caching patient data for quick retrieval.
 - **Session Management**: Managing user sessions securely.
 - **Data Expiry**: Processing of an automatic mechanism that expires aged cached data to maintain system freshness.
 
@@ -188,7 +188,7 @@ A healthcare application utilizes Redis to store patient data, resulting in fast
 ## Use of AI
 
 ---
-- For formatting according to Github.
+- **For formatting according to Github.
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
