@@ -337,7 +337,54 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: 
+
+## Client Part:
+
+**Functionality:**  
+The system is used by hospitals and clinics to manage patient data, visit history, prescriptions, and reports. It helps doctors and staff access patient information quickly and manage records effectively.
+
+**How it Uses the API:**
+
+- **Patient Records**:  
+  It uses `POST /patients` to add new patients and `GET /patients`/`GET /patients/{pk}` to get patient data.
+  
+- **Visit History**:  
+  New visit history is added using `POST /patient_visit`, and visit details are retrieved using `GET /patient_visit/{patient_id}`.
+  
+- **Prescriptions**:  
+  Prescriptions are added using `POST /prescription/` and updated or retrieved using `PUT /prescription/{pk}`/`GET /prescription/{prescription_id}`.
+  
+- **Reports**:  
+  Reports are created using `POST /reports`, and the system retrieves them using `GET /reports`/`GET /reports/{report_id}`.
+  
+- **User Management**:  
+  New users are registered using `POST /auth/signup`, and login/logout is handled with `POST /auth/login`/`POST /auth/logout`.
+
+---
+
+## Service: Hospital Record and Analytics Service (HRAS)
+
+**Functionality:**  
+HRAS collects patient data from various systems and provides analytics and reports to help healthcare providers make better decisions.
+
+**How it Uses the API:**
+
+- **Data Collection**:  
+  It uses `GET /patients` and `GET /patients/{pk}` to gather patient data.
+  
+- **Visit and Report Analysis**:  
+  HRAS uses `GET /patient_visit/{patient_id}` and `GET /reports/patient/{patient_id}/timeline` to analyze visit history and reports.
+  
+- **Report Generation**:  
+  HRAS generates reports using `GET /reports` and `GET /reports/timeline` and filters them with `GET /reports/search/{query}`.
+  
+- **User Access**:  
+  It authenticates users with `POST /auth/login` and checks user details with `GET /auth/user/{user_id}`.
+
+---
+
+Both **HMS** and **HRAS** use the PRMS API to manage, access, and analyze patient data to improve healthcare services and decision-making.
 
 
 
