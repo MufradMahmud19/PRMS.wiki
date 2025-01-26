@@ -188,7 +188,7 @@ A healthcare application utilizes Redis to store patient data, resulting in fast
 ## Use of AI
 
 ---
-- ** for formatting according to Github.
+- For formatting according to Github.
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
