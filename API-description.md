@@ -60,7 +60,11 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: ## Patient Visit History APIs
+:pencil2: *API Description*
+
+---
+<details>
+## Patient Visit History APIs
 
 ### 1. Create a New Patient Visit
 **POST** `/patient_visit`
@@ -96,9 +100,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 **Path Parameter:**
 - `pk`: Primary key of the patient visit record.
-
----
-
+</details>
 
 ## Main concepts and relations
 <details>
