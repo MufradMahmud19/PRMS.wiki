@@ -319,7 +319,46 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+:pencil2:
+
+Patient-data management alongside visit records reporting prescriptions and authentication systems represent core features of the API operating within healthcare management. The main concepts include:
+
+1. **Patient**  
+   - The core entity of the system. The system maintains personal details about the patient which includes name together with age and contact information along with medical background. Each healthcare recipient possesses their individual 'PatientID'.
+   
+2. **Patient Visit History**  
+   - A single concept archives complete patient hospital visit records at a hospital setting or clinic facility. It manages information including visit date combined with doctor name alongside diagnosis records and given medication instructions. Multiple patient visits can exist under one Patient ID through which the system links each entry to its corresponding record trace.
+
+3. **Prescription**  
+   - A database will store all prescriptions which physicians provide to their patients. The system stores medication prescriptions that include information about drugs along with dosage amounts and timings and treatment duration and physician names. Every patient prescription connects back to the associated patient through a unique field named 'PatientID'.
+
+4. **Reports**  
+   - The system will have a mechanism to manage several different reports as well as test outcomes produced from patient evaluations chronologically. All medical information including laboratory findings and test results and clinical documentation goes into these reports. These reports connect to specific patients using the 'PatientID'.
+
+5. **User**  
+   - Within the information system a user represents either a doctor or a nurse or a person in administrative staff who requires system access. The 'User' organizational concept contains entry permissions alongside identified user profiles. User authentication occurs through the login module after which this module manages both user account creation and login validation and token generation.
+
+6. **Authentication**  
+   - Framework Authentication will permit systematic access to users. Patient records remain accessible only to those users who possess doctor or nurse roles. The system produces access tokens to defend API requests between users and the system.
+
+### Relationships Between Concepts:
+
+- **Patient ↔ Patient Visit History**  
+  Multiple visit records exist for every patient while the `Patient Visit History` concept maintains tracking of these visits. A visit includes distinct medical and date-related information which must be unique for every entry.
+
+- **Patient ↔ Prescription**  
+  A single Patient holds many prescriptions across their medical history through the PatientID connection. A prescription contains individualized information relevant for one specific patient.
+
+- **Patient ↔ Reports**  
+  Each Patient record can contain many different types of medical reports including lab results and diagnostic documents. Each report connects to the `PatientID` system for quick access purposes.
+
+- **Patient ↔ Authentication (User)**  
+  Doctors alongside nurses and staff members connect their records to patients through documented activities. Users authenticate to access their patients' data through their authorization credentials to handle visits alongside prescriptions and reports.
+
+- **User ↔ Authentication**  
+  The system allows users to perform authentication through login services that enforce both system access permission and specified user roles. System integrity depends on the users who have distinct profiles and their monitored activity trails.
+
+The system connects patient information across the modules through the primary 'PatientID' relationship to achieve systemwide integration of visit notes with prescriptions and reports and user access. The system manages a comprehensive healthcare management tool through it's concept-structured and relational-based API which handles patient information alongside records and prescriptions and reports and user privileges.
 
 ---
 
@@ -341,46 +380,33 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ## Client Part:
 
-**Functionality:**  
-The system will serve both hospitals and clinics to handle patient information alongside medical histories and prescription information and reporting needs. Through this system doctors and staff gain quick access to patient records while maintaining effective record organization.
+A client will manage patient records, visit history, prescriptions, and reports. 
 
-**How it Uses the API:**
-
-- **Patient Records**:  
-  It will use `POST /patients` to add new patients and `GET /patients`/`GET /patients/{pk}` to get patient data.
+- **Functionality**: 
+  - It will allow doctors and hospital staff to add new patients, update visit history, create prescriptions, and manage reports.
+  - It will also handle user login and authentication for access control.
   
-- **Visit History**:  
-  New visit history will be added using `POST /patient_visit`, and visit details will be retrieved using `GET /patient_visit/{patient_id}`.
-  
-- **Prescriptions**:  
-  Prescriptions will be added using `POST /prescription/` and updated or retrieved using `PUT /prescription/{pk}`/`GET /prescription/{prescription_id}`.
-  
-- **Reports**:  
-  Reports will be created using `POST /reports`, and the system retrieves them using `GET /reports`/`GET /reports/{report_id}`.
-  
-- **User Management**:  
-  New users will be registered using `POST /auth/signup`, and login/logout is handled with `POST /auth/login`/`POST /auth/logout`.
+- **How it uses the Web API**:
+  - **Patient Records**: `POST /patients` to add new patients and `GET /patients/{patient_id}` to retrieve patient data.
+  - **Visit History**: `POST /patient_visit` to record new visits and `GET /patient_visit/{patient_id}` to retrieve visit details.
+  - **Prescriptions**: `POST /prescription/` to create new prescriptions and `GET /prescription/{prescription_id}` to fetch or update prescriptions.
+  - **Reports**: `POST /reports` to create reports and `GET /reports/{report_id}` to retrieve them.
+  - **Authentication**: `POST /auth/login` to authenticate users and manage sessions.
 
 ---
 
 ## Service Part:
 
-**Functionality:**  
-It will collect patient data from various systems and provides analytics and reports to help healthcare providers make better decisions.
+In this part, it will collect and analyze patient data to provide insights for healthcare providers.
 
-**How it Uses the API:**
-
-- **Data Collection**:  
-  It will use `GET /patients` and `GET /patients/{pk}` to gather patient data.
+- **Functionality**:
+  - It will aggregate patient data, visit history, and reports for analytics and decision-making purposes.
   
-- **Visit and Report Analysis**:  
-  It will use `GET /patient_visit/{patient_id}` and `GET /reports/patient/{patient_id}/timeline` to analyze visit history and reports.
-  
-- **Report Generation**:  
-  It will generate reports using `GET /reports` and `GET /reports/timeline` and filters them with `GET /reports/search/{query}`.
-  
-- **User Access**:  
-  It will authenticate users with `POST /auth/login` and also will check user details with `GET /auth/user/{user_id}`.
+- **How it uses the Web API**:
+  - **Data Collection**: `GET /patients` and `GET /patients/{patient_id}` to collect patient information.
+  - **Visit History and Reports Analysis**: `GET /patient_visit/{patient_id}` and `GET /reports/patient/{patient_id}/timeline` to analyze visit history and reports.
+  - **Report Generation**: `GET /reports` and `GET /reports/search/{query}` for filtering and generating detailed reports.
+  - **User Access**: `POST /auth/login` to authenticate users for access to data.
 
 ---
 
@@ -453,6 +479,6 @@ Using RESTful architecture allows FHIR to handle standard web services because r
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|Related Work|Mufrad Mahmud|30-40 minutes| 
+|API Management|Md. Noman|1,45 hours| 
+|API Design, Diagram|Siraj Us Salekin|1,30 hours| 
+|Related Work, Wiki Creation, Github Management|Mufrad Mahmud|2,30 hours| 
