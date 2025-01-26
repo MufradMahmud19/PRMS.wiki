@@ -170,7 +170,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ---
 ## Using Redis in PRMS
 
-## API Overview:
+## API Short-Overview:
 Quick data retrieval and caching functions of **Redis** operate through its **in-memory data store system**. The system acts as a temporary data store that enhances performance when accessing patient information. However, it does not store actual records directly.
 
 ## Functionality:
@@ -182,7 +182,7 @@ Quick data retrieval and caching functions of **Redis** operate through its **in
 **Pure REST API** with Redis as a caching layer to optimize data retrieval.
 
 ## Example Client:
-A healthcare application utilizes Redis to store patient data, resulting in faster system response times when conducting searches. When data is not present in Redis storage, it initiates a main database query to retrieve and persist data for client return. Redis installation into PRMS causes both a decrease in database resource utilization together with quicker database responses, though it doesn't eliminate standard clinical record handling through PRMS.
+A healthcare application utilizes Redis to store patient data, resulting in faster system response times when conducting searches. When data is not present in Redis storage, it initiates a main database query to retrieve and persist data for client return. Redis installation into PRMS causes both a decrease in database resource utilization and quicker database responses, though it doesn't eliminate standard clinical record handling through PRMS.
 
 
 ## Use of AI
