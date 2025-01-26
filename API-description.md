@@ -168,7 +168,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 :pencil2: *Write your text here*
 ---
-## Using Redis in PRMS
+We will be using Redis in PRMS.
 
 ## API Short-Overview:
 Quick data retrieval and caching functions of **Redis** operate through its **in-memory data store system**. The system acts as a temporary data store that enhances performance when accessing patient information. However, it does not store actual records directly.
