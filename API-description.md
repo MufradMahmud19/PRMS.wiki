@@ -486,6 +486,6 @@ Using RESTful architecture allows FHIR to handle standard web services because r
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|API Management|Md. Noman|1,45 hours| 
-|API Design, Diagram|Siraj Us Salekin|1,30 hours| 
-|Related Work, Wiki Creation, Github Management|Mufrad Mahmud|2,45 hours| 
+|API Management|Md. Noman|1, 45 hours| 
+|API Design, Diagram|Siraj Us Salekin|1, 30 hours| 
+|Related Work, Wiki Creation, Github Management|Mufrad Mahmud|2, 45 hours| 
