@@ -363,7 +363,7 @@ Patient-data management alongside visit records reporting prescriptions and auth
 The system connects patient information across the modules through the primary 'PatientID' relationship to achieve systemwide integration of visit notes with prescriptions and reports and user access. The system manages a comprehensive healthcare management tool through it's concept-structured and relational-based API which handles patient information alongside records and prescriptions and reports and user privileges.
 
 <div align="center">
-  <img src="Relations_among_concepts.svg" alt="Relations_among_concepts" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/Relations_among_concepts.jpg" alt="Relations_among_concepts" height="400">
   <p><i>Figure 1: Relations_among_concepts</i></p>
 </div>
 
