@@ -63,7 +63,44 @@ A really short version of an overview for the RESTful Web API could be:
 :pencil2: *Write your description here*
 
 ---
+<details>
+## Patient Visit History APIs
 
+### 1. Create a New Patient Visit
+**POST** `/patient_visit`
+
+**Description:** Creates a new patient visit history entry.
+
+**Request Body:**
+- `id`: Patient ID.
+- Additional fields like `gender_code`, `visit_date`, `doctor_id`, `diagnosis`, `prescription_id`, etc.
+
+### 2. Get Patient Visit History by Patient ID
+**GET** `/patient_visit/{patient_id}`
+
+**Description:** Retrieves all visit history records for a specific patient.
+
+**Path Parameter:**
+- `patient_id`: ID of the patient.
+
+### 3. Update a Patient Visit Record
+**PUT** `/patient_visit/{pk}`
+
+**Description:** Updates an existing patient visit history record.
+
+**Path Parameter:**
+- `pk`: Primary key of the patient visit record.
+
+**Request Body:** Updated patient visit details.
+
+### 4. Delete a Patient Visit Record
+**DELETE** `/patient_visit/{pk}`
+
+**Description:** Deletes a specific patient visit history record.
+
+**Path Parameter:**
+- `pk`: Primary key of the patient visit record.
+</details>
 
 ## Main concepts and relations
 <details>
