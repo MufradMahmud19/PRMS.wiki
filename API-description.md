@@ -364,7 +364,7 @@ The system connects patient information across the modules through the primary '
 
 <div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main/Relations_among_concepts.jpg" alt="Relations_among_concepts" height="400">
-  <p><i>Figure 1: Relations_among_concepts</i></p>
+  <p><i>Figure 1: Relations among concepts diagram.</i></p>
 </div>
 
 ---
