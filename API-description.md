@@ -443,7 +443,7 @@ Using RESTful architecture allows FHIR to handle standard web services because r
 
 ---
 - **For formatting according to Github.**
-- *For drawing diagram according to our concept.*
+- **For drawing diagram according to our concept.**
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
