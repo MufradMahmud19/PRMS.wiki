@@ -478,8 +478,8 @@ Using RESTful architecture allows FHIR to handle standard web services because r
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
-- **For formatting according to Github.**
-- **For drawing diagram according to our concept.**
+- **For formatting according to Github (ChatGPT, Copilot)**
+- **For drawing diagram according to our concept (Napkin AI)**
 ---
 
 
