@@ -130,7 +130,10 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |password_hash|VARCHAR|Not Null|Encrypted password|||
 |role|VARCHAR|Not Null|Roles (for example: doctor, nuerse, etc.)|||
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/Relations_among_concepts.jpg" alt="Relations_among_concepts" height="400">
+  <p><i>Figure 1: Diagram that represents the realtionships.</i></p>
+</div>
 
 ---
 
