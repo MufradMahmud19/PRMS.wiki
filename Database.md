@@ -135,7 +135,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|All tasks (simultaneously)|Md. Noman, Mufrad Mahmud, Siraj Us Salekin|4-5 hours Approx.| 
 |||| 
 |||| 
 |||| 
