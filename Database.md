@@ -77,14 +77,58 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+:pencil2: *Table 1: Patient*
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|patient_id|INT|Auto Increment|Unique identifier for a patient|Unique, Not Null|Primary Key| 
+|name|VARCHAR|Not Null|Patient's full name||| 
+|age|INT|Not Null|Patient's age|||
+|contact_info|VARCHAR||Contact information (email/phone)|Nullable|| 
+
+*Table 2: Patient Visit History*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|visit_id|INT|Auto Increment|Unique identifier for visit|Unique, Not Null|Primary Key|
+|patient_id|INT|Not Null|Links to patient record|Not Null|Foreign Key to Patient table (Patient -> Visit History)|
+|visit_date|DATE|Not Null|Date of the visit|||
+|doctor_id|INT||Doctor handling the visit|Not Null|Foreign Key to User table (User -> Visit History)|
+|diagnosis|TEXT||**Diagnosis details|||
+
+*Table 3: Prescription*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|prescription_id|INT|Auto Increment|Unique prescription identifier|Unique, Not Null|Primary Key|
+|patient_id|INT|Foreign Key to Patient table|Patient receiving prescription|Not Null|Patient -> Prescription|
+|drug_name|VARCHAR|Not Null|Name of the drug|||
+|dose/s|VARCHAR|Not Null|Dose/s of the drug|||
+|duration|INT|Not Null|Duration of the prescription|||
+
+*Table 4: Reports*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|report_id|INT|Auto Increment|Unique report identifier|Unique, Not Null|Primary Key|
+|patient_id|INT|Not Null|Report linked to a patient|Not Null|Foreign Key to Patient table (Patient -> Reports)|
+|report_type|VARCHAR|Not Null|Type of report (for example: lab test)|||
+|report_data|TEXT|Not Null|Data within the report|||
+
+
+*Table 5: User*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|user_id|INT|Auto Increment|Unique user identifier|Unique, Not Null|Primary Key|
+|username|VARCHAR|Unique, Not Null|Username for authentication|Unique||
+|password_hash|VARCHAR|Not Null|Encrypted password|||
+|role|VARCHAR|Not Null|Roles (for example: doctor, nuerse, etc.)|||
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
