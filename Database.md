@@ -96,7 +96,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |patient_id|INT|Not Null|Links to patient record|Not Null|Foreign Key to Patient table (Patient -> Visit History)|
 |visit_date|DATE|Not Null|Date of the visit|||
 |doctor_id|INT||Doctor handling the visit|Not Null|Foreign Key to User table (User -> Visit History)|
-|diagnosis|TEXT||**Diagnosis details|||
+|diagnosis|TEXT||Diagnosis details|||
 
 *Table 3: Prescription*
 
