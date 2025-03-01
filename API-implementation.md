@@ -246,9 +246,8 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+||Md. Noman|| 
+||Mufrad Mahmud|| 
+||Siraj Us Salekin||
 
 
