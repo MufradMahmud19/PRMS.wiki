@@ -290,7 +290,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|RESTful API implementation|Md. Noman|Approx 5-6 hours| 
+|RESTful API implementation|Md. Noman|Approx 7-8 hours| 
 |RESTful API Testing|Mufrad Mahmud| Approx 5-6 hours| 
 |Overall proctoring the processes and suggestions|Siraj Us Salekin| Approx 4 hours|
 
