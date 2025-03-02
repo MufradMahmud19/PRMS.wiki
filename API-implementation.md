@@ -132,7 +132,17 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+:pencil2:
+
+* Reflection on Functional Testing Errors Solved *
+
+Through functional testing, the following issues were identified and resolved:
+
+- GET requests returning incorrect data: Fixed improper handling of patient_id in GET /patient_visit/{patient_id}.
+- Validation errors: Ensured required fields (e.g., prescription_id, visit_date) are checked before processing requests.
+- Inconsistent HTTP status codes: Corrected improper use of 500 Internal Server Error when missing data should return 404 Not Found.
+- Duplicate entries: Implemented constraints to prevent duplicate patient_id and prescription_id.
+- Malformed JSON inputs: Improved error handling for incorrectly formatted requests.
 
 ---
 
@@ -151,7 +161,27 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2:
+
+*Each resource in the API has a unique URL:*
+
+- /patients/{patient_id} → Access a specific patient's data.
+- /prescription/{prescription_id} → Retrieve prescription details.
+
+This ensures that resources are independently accessible via unique identifiers in the URL.
+
+The API follows standard HTTP methods:
+
+- GET /patients/{id} → Retrieves patient details.
+- POST /patients → Creates a new patient.
+- PUT /patients/{id} → Updates patient info.
+- DELETE /patients/{id} → Removes a patient record.
+
+All endpoints return structured JSON responses, and errors follow standard HTTP codes (400, 404, 422).
+
+Each request contains all the necessary information, with no session stored on the server.
+
+- A GET request for a patient's visit history does not depend on a previous POST.
 
 ---
 
@@ -197,7 +227,15 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2:
+
+FastAPI’s Pydantic models ensure valid data:
+
+- patient_id: Must be a non-empty string.
+- visit_date: Enforced as a valid date (YYYY-MM-DD).
+- phone_number: Must be numeric and have a fixed length.
+- Validation prevents incomplete/malformed requests from reaching the database.
+
 
 ---
 
@@ -214,7 +252,11 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2:
+
+- GET /patients/{id}: Could be cached for 5-10 minutes to improve performance.
+- GET /patient_visit/{id}: Not cached due to frequent updates.
+- GET /prescription/{id}: Could be cached for longer durations as prescription details rarely change.
 
 ---
 
@@ -239,15 +281,17 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil:
+
+- Formatting and some code snippets errors handling (CHATGPT, Copilot)
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||Md. Noman|| 
-||Mufrad Mahmud|| 
-||Siraj Us Salekin||
+|RESTful API implementation|Md. Noman|Approx 5-6 hours| 
+|RESTful API Testing|Mufrad Mahmud| Approx 5-6 hours| 
+|Overall proctoring the processes and suggestions|Siraj Us Salekin| Approx 4 hours|
 
 
