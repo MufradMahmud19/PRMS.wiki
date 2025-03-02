@@ -134,7 +134,7 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2:
 
-* Reflection on Functional Testing Errors Solved *
+*Reflection on Functional Testing Errors Solved*
 
 Through functional testing, the following issues were identified and resolved:
 
@@ -170,7 +170,7 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 This ensures that resources are independently accessible via unique identifiers in the URL.
 
-The API follows standard HTTP methods:
+*The API follows standard HTTP methods:*
 
 - GET /patients/{id} → Retrieves patient details.
 - POST /patients → Creates a new patient.
@@ -179,7 +179,7 @@ The API follows standard HTTP methods:
 
 All endpoints return structured JSON responses, and errors follow standard HTTP codes (400, 404, 422).
 
-Each request contains all the necessary information, with no session stored on the server.
+*Each request contains all the necessary information, with no session stored on the server.*
 
 - A GET request for a patient's visit history does not depend on a previous POST.
 
@@ -281,7 +281,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil:
+:pencil: If you have used any AI tools and how.
 
 - Formatting and some code snippets errors handling (CHATGPT, Copilot)
 
