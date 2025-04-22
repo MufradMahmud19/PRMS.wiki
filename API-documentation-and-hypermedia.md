@@ -242,6 +242,8 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
+The API documentation can be found at:  
+[http://localhost:8000/api/docs](http://localhost:8000/api/docs)
 
 ---
 
