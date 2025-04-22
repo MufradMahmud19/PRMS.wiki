@@ -145,7 +145,65 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 :pencil2: <em>Write your text here </em>
 
+## Justification on Hypermedia Implementation
 
+The chosen mediatype was `application/hal+json`. This is because it supports hypermedia navigation with built-in links and embedded resources while maintaining JSON compatibility.
+
+We have used custom linked relations under the namespace `hospital`. These custom relations describe specific medical actions in the API. The custom links are as follows,
+
+### Patient
+- `hospital:add-patient`
+- `hospital:update-medical-history`
+- `hospital:transfer-patient`
+
+### Visit
+- `hospital:schedule-visit` 
+- `hospital:cancel-visit`
+- `hospital:refer-to-specialist`
+
+### Prescription
+- `hospital:prescribe-medication`
+- `hospital:adjust-dosage` 
+- `hospital:renew-prescription`
+
+### Report
+- `hospital:upload-report`
+- `hospital:share-report`
+- `hospital:archive-report`
+
+These custom links were used because there are no standard IANA relations that are suitable for these specific medical workflows. The "self" relation was used to link back to each individual resource where appropriate.
+
+### Connectedness
+Links between related resources are implemented through hypermedia controls. For example:
+
+1. A **Patient** resource links to **Visit** and **Report** through:
+   - `hospital:schedule-visit`
+   - `hospital:upload-report`
+
+2. A **Visit** resource links to **Prescription** through:
+   - `hospital:prescribe-medication`
+   - `hospital:adjust-dosage`
+
+3. All error responses include recovery links like:
+   - `hospital:retry-action`
+   - `hospital:contact-support`
+
+Example response with links:
+```json
+{
+  "_links": {
+    "self": { "href": "/patients/123" },
+    "hospital:schedule-visit": {
+      "href": "/visits",
+      "method": "POST"
+    },
+    "hospital:medical-history": {
+      "href": "/patients/123/history",
+      "method": "GET" 
+    }
+  }
+}
+```
 ---
 
 # RESTful API documentation
