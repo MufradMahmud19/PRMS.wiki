@@ -64,7 +64,7 @@ Include a state diagram of your application, with all the application states. Ea
 :pencil2: *Draw here your state machine diagram*
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/API_hypermedia relationships.png" alt="PRMS State Diagram" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/API_hypermedia_relationships.png" alt="PRMS State Diagram" height="400">
   <p><i>Figure: API hypermedia relationships diagram that represents the database relationships. </p>
 </div>
 
@@ -251,8 +251,9 @@ The API documentation can be found at: [http://localhost:8000/api/docs](http://l
 ---
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-- Used AI to correct our coding problems (DeepSeek, ChatGPT).
-- Used AI for GitHub formatting (DeepSeek).
+- Used AI to correct our coding problems (DeepSeek, ChatGPT)
+- Used AI for GitHub formatting (DeepSeek)
+- Used AI for visualizing the API hypermedia relationships (DeepSeek)
 
 ---
 
