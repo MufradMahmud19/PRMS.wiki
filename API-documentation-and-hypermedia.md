@@ -304,7 +304,7 @@ The API documentation can be found at: [http://localhost:8000/api/docs](http://l
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Swagger setup + Base spec |Mufrad Mahmud|8 hours approx.| 
-|Endpoint testing + Validation|Md. Noman|8 hours approx.| 
+|Swagger setup + Base spec + Testing|Mufrad Mahmud|8 hours approx.| 
+|Endpoint testing + Validation + Caching + Testing|Md. Noman|8 hours approx.| 
 |Siraj Us Salekin|Wiki structure + documenting|3 hours approx.| 
 |Cross-review all deliverables, solving issues|All|3 hours| 
