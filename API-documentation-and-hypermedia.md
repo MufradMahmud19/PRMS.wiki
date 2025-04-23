@@ -64,8 +64,8 @@ Include a state diagram of your application, with all the application states. Ea
 :pencil2: *Draw here your state machine diagram*
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/prms_state_diagram.jpg" alt="PRMS State Diagram" height="400">
-  <p><i>Figure: State Diagram that represents the database relationships. </p>
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/API_hypermedia relationships.png" alt="PRMS State Diagram" height="400">
+  <p><i>Figure: API hypermedia relationships diagram that represents the database relationships. </p>
 </div>
 
 ---
