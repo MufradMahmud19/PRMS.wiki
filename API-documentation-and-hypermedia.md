@@ -251,13 +251,15 @@ The API documentation can be found at: [http://localhost:8000/api/docs](http://l
 ---
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+- Used AI to correct our coding problems (DeepSeek, ChatGPT).
+- Used AI for GitHub formatting (DeepSeek).
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Swagger setup + Base spec |Mufrad Mahmud|7 hours approx.| 
+|Endpoint testing + Validation|Md. Noman|6 hours approx.| 
+|Siraj Us Salekin|Wiki structure + documenting|3 hours approx.| 
+|Cross-review all deliverables|All|2 hours| 
