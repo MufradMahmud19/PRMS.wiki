@@ -128,6 +128,50 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on  the main errors you have solved thanks to the functional tests.*
 
+## 🧪 Functional Testing Insights
+
+Through systematic testing of our hypermedia API, we identified and resolved several critical issues:
+
+---
+
+### 🔗 Broken Link Consistency
+
+- **Issue:** Some `_links` pointed to deprecated endpoints (e.g., `/v1/visits` instead of `/v2/visits`).
+- **Fix:** Implemented dynamic URL generation in the `Hateoas` class using `request.host_url`.
+
+---
+
+### 🛠️ Error Recovery Gaps
+
+- **Issue:** `404` responses lacked recovery links (e.g., no search suggestion for missing patients).
+- **Fix:** Added standardized error links:
+
+```json
+{
+  "error": "Patient not found",
+  "_links": {
+    "hospital:search": {
+      "href": "/patients?q={name}",
+      "templated": true
+    }
+  }
+}
+```
+
+### 🔄 State Transition Failures
+
+- **Issue:** `hospital:prescribe` links appeared before visit completion (invalid workflow).
+- **Fix:** Added state validation middleware to check `visit.status` before exposing actions.
+
+### 📚 Documentation Mismatches
+
+- **Issue:** Swagger docs showed `PUT` for prescriptions, but API expected `PATCH`.
+- **Fix:** Aligned OpenAPI spec with actual implementation and added automated spec testing.
+
+### Key Lesson
+
+Hypermedia constraints revealed workflow gaps that traditional unit tests missed. By validating link availability and state transitions, we improved both API robustness and client discoverability.
+
 ---
 ## Justification on Hypermedia Implementation
 
