@@ -127,7 +127,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |role|VARCHAR|Not Null|Roles (for example: doctor, nuerse, etc.)|||
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main/Database_relationships.png" alt="Relations_among_concepts" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Database_relationships.png" alt="Relations_among_concepts" height="400">
   <p><i>Figure: Diagram that represents the database relationships. </p>
 </div>
 
