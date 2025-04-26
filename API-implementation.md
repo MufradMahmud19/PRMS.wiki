@@ -56,6 +56,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
+|Login     |/login     |Authenticate user and return access token| POST     |Yes          |
 |PatientCollection     |/patients     |Address of all patients| GET, POST           |Yes          |
 |PatientItem     |/patients/int:patient_id     |Address of a given patient| GET, PUT, DELETE     |Yes          |
 |VisitCollection     |/visits     |Address of all visits| GET, POST           |Yes          |
@@ -64,7 +65,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |PrescriptionItem     |/prescriptions/int:prescription_id     |Address of a given prescription| PUT, DELETE     |Yes          |
 |ReportCollection     |/reports     |Address of all reports| GET, POST           |Yes          |
 |ReportItem     |/reports/int:report_id     |Address of a given report| PUT, DELETE     |Yes          |
-|Login     |/login     |Authenticate user and return access token| POST     |Yes          |
 
 ---
 
