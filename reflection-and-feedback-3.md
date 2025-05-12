@@ -214,6 +214,4 @@ In my opinion, this course is already very well planned. No need for improvement
 ## Resources allocation
 |**Task** |**Estimated time**|
 |:------: |:----------------:|
-|All|2 hours|
-|||| 
-|||| 
+|All|2 hours approx.| 
