@@ -197,7 +197,8 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2:
+In my opinion, this course is already very well planned. No need for improvements. I learned so many things from this course and came to know about so many new terms. All of this was helpful for me. I believe this is the most constructed course that I have gone through yet. Thanks.
 
 ---
 
@@ -205,7 +206,8 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil:
+- Marking down pointers of our projects works and then wrote by myself (chatGPT).
 
 ---
 
