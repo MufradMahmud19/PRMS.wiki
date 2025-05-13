@@ -323,44 +323,35 @@ This section is important because it outlines the concepts that you will later i
 
 :pencil2:
 
-Patient-data management alongside visit records reporting prescriptions and authentication systems represent core features of the API operating within healthcare management. The main concepts include:
+The current concepts section is good but needs better organization and a clearer diagram. I suggest:
 
-1. **Patient**  
-   - The core entity of the system. The system maintains personal details about the patient which includes name together with age and contact information along with medical background. Each healthcare recipient possesses their individual 'PatientID'.
-   
-2. **Patient Visit History**  
-   - A single concept archives complete patient hospital visit records at a hospital setting or clinic facility. It manages information including visit date combined with doctor name alongside diagnosis records and given medication instructions. Multiple patient visits can exist under one Patient ID through which the system links each entry to its corresponding record trace.
+# Main Concepts
 
-3. **Prescription**  
-   - A database will store all prescriptions which physicians provide to their patients. The system stores medication prescriptions that include information about drugs along with dosage amounts and timings and treatment duration and physician names. Every patient prescription connects back to the associated patient through a unique field named 'PatientID'.
+## Core Entities
+1. **Patient**
+   - Primary entity representing healthcare recipients
+   - Contains personal and medical information
+   - Serves as the central reference point for all medical records
 
-4. **Reports**  
-   - The system will have a mechanism to manage several different reports as well as test outcomes produced from patient evaluations chronologically. All medical information including laboratory findings and test results and clinical documentation goes into these reports. These reports connect to specific patients using the 'PatientID'.
+2. **Visit**
+   - Records patient encounters with healthcare providers
+   - Links diagnoses, prescriptions, and reports
+   - Maintains chronological medical history
 
-5. **User**  
-   - Within the information system a user represents either a doctor or a nurse or a person in administrative staff who requires system access. The 'User' organizational concept contains entry permissions alongside identified user profiles. User authentication occurs through the login module after which this module manages both user account creation and login validation and token generation.
+3. **Prescription**
+   - Manages medication orders
+   - Links to specific visits and patients
+   - Tracks dosage and duration information
 
-6. **Authentication**  
-   - Framework Authentication will permit systematic access to users. Patient records remain accessible only to those users who possess doctor or nurse roles. The system produces access tokens to defend API requests between users and the system.
+4. **Report**
+   - Stores medical test results and findings
+   - Associates with specific patients and visits
+   - Maintains chronological record of medical assessments
 
-### Relationships Between Concepts:
-
-- **Patient ↔ Patient Visit History**  
-  Multiple visit records exist for every patient while the `Patient Visit History` concept maintains tracking of these visits. A visit includes distinct medical and date-related information which must be unique for every entry.
-
-- **Patient ↔ Prescription**  
-  A single Patient holds many prescriptions across their medical history through the PatientID connection. A prescription contains individualized information relevant for one specific patient.
-
-- **Patient ↔ Reports**  
-  Each Patient record can contain many different types of medical reports including lab results and diagnostic documents. Each report connects to the `PatientID` system for quick access purposes.
-
-- **Patient ↔ Authentication (User)**  
-  Doctors alongside nurses and staff members connect their records to patients through documented activities. Users authenticate to access their patients' data through their authorization credentials to handle visits alongside prescriptions and reports.
-
-- **User ↔ Authentication**  
-  The system allows users to perform authentication through login services that enforce both system access permission and specified user roles. System integrity depends on the users who have distinct profiles and their monitored activity trails.
-
-The system connects patient information across the modules through the primary 'PatientID' relationship to achieve systemwide integration of visit notes with prescriptions and reports and user access. The system manages a comprehensive healthcare management tool through it's concept-structured and relational-based API which handles patient information alongside records and prescriptions and reports and user privileges.
+5. **User**
+   - Represents healthcare providers and staff
+   - Manages authentication and authorization
+   - Controls access to patient data
 
 <div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Relations_among_concepts.jpg" alt="Relations_among_concepts" height="400">
@@ -385,35 +376,26 @@ Describe at least one client and one service that could use your Web API. You mu
 
 :pencil2: 
 
-## Client Part:
+# API Uses
 
-A client will manage patient records, visit history, prescriptions, and reports. 
+## Human-Usable Client
+### Doctor's Dashboard
+- **Purpose**: Enable doctors to manage patient care
+- **API Usage**:
+  - Authentication: `POST /api/login`
+  - Patient Management: `GET /api/patients`
+  - Visit Creation: `POST /api/visits`
+  - Prescription Management: `POST /api/prescriptions`
 
-- **Functionality**: 
-  - It will allow doctors and hospital staff to add new patients, update visit history, create prescriptions, and manage reports.
-  - It will also handle user login and authentication for access control.
-  
-- **How it uses the Web API**:
-  - **Patient Records**: `POST /patients` to add new patients and `GET /patients/{patient_id}` to retrieve patient data.
-  - **Visit History**: `POST /patient_visit` to record new visits and `GET /patient_visit/{patient_id}` to retrieve visit details.
-  - **Prescriptions**: `POST /prescription/` to create new prescriptions and `GET /prescription/{prescription_id}` to fetch or update prescriptions.
-  - **Reports**: `POST /reports` to create reports and `GET /reports/{report_id}` to retrieve them.
-  - **Authentication**: `POST /auth/login` to authenticate users and manage sessions.
+## Machine-to-Machine Service
 
----
+### Hospital Management System
+- **Purpose**: Integrate with existing hospital systems
+- **API Usage**:
+  - Data Synchronization: `GET /api/patients`
+  - Report Generation: `GET /api/reports`
+  - Visit Tracking: `GET /api/visits`
 
-## Service Part:
-
-In this part, it will collect and analyze patient data to provide insights for healthcare providers.
-
-- **Functionality**:
-  - It will aggregate patient data, visit history, and reports for analytics and decision-making purposes.
-  
-- **How it uses the Web API**:
-  - **Data Collection**: `GET /patients` and `GET /patients/{patient_id}` to collect patient information.
-  - **Visit History and Reports Analysis**: `GET /patient_visit/{patient_id}` and `GET /reports/patient/{patient_id}/timeline` to analyze visit history and reports.
-  - **Report Generation**: `GET /reports` and `GET /reports/search/{query}` for filtering and generating detailed reports.
-  - **User Access**: `POST /auth/login` to authenticate users for access to data.
 
 ---
 
