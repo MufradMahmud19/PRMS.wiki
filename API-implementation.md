@@ -150,11 +150,33 @@ In this section it is your responsibility that your API handles requests correct
 
 Through functional testing, the following issues were identified and resolved:
 
-- GET requests returning incorrect data: Fixed improper handling of patient_id in GET /patient_visit/{patient_id}.
-- Validation errors: Ensured required fields (e.g., prescription_id, visit_date) are checked before processing requests.
-- Inconsistent HTTP status codes: Corrected improper use of 500 Internal Server Error when missing data should return 404 Not Found.
-- Duplicate entries: Implemented constraints to prevent duplicate patient_id and prescription_id.
-- Malformed JSON inputs: Improved error handling for incorrectly formatted requests.
+1. Authentication and Authorization:
+   - Fixed JWT token validation in protected routes
+   - Implemented proper error handling for expired/invalid tokens
+   - Added role-based access control for doctor-specific operations
+
+2. Data Validation:
+   - Added validation for required fields in patient creation (name, age, contact_info)
+   - Implemented proper validation for visit creation (patient_id, doctor_id, diagnosis)
+   - Added validation for prescription creation (drug_name, dosage, duration)
+   - Ensured proper validation for report creation (report_type, report_data)
+
+3. Error Handling:
+   - Standardized error responses with HATEOAS links
+   - Corrected HTTP status codes (400 for bad requests, 404 for not found, 401 for unauthorized)
+   - Added proper error handling for database operations
+   - Implemented graceful handling of malformed JSON requests
+
+4. Cache Management:
+   - Fixed cache invalidation on resource updates
+   - Implemented proper cache timeout settings
+   - Added cache headers for better client-side caching
+
+5. HATEOAS Implementation:
+   - Added proper resource links in responses
+   - Implemented consistent link structure across all endpoints
+   - Added error links for better error handling
+
 
 ---
 
@@ -175,25 +197,44 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 :pencil2:
 
-*Each resource in the API has a unique URL:*
+### 1. Addressability:
+Each resource in the API has a unique URL and follows a consistent hierarchy:
 
-- /patients/{patient_id} → Access a specific patient's data.
-- /prescription/{prescription_id} → Retrieve prescription details.
+- /api/patients/{patient_id} -> Access a specific patient's data
+- /api/patients/{patient_id}/visits -> Access patient's visit history
+- /api/patients/{patient_id}/prescriptions -> Access patient's prescriptions
+- /api/patients/{patient_id}/reports -> Access patient's medical reports
 
-This ensures that resources are independently accessible via unique identifiers in the URL.
+### 2. Uniform Interface:
+The API follows standard HTTP methods consistently:
 
-*The API follows standard HTTP methods:*
+- GET /api/patients/{id} -> Retrieves patient details with HATEOAS links
+- POST /api/patients -> Creates a new patient (requires authentication)
+- PUT /api/patients/{id} -> Updates patient info (requires authentication)
+- DELETE /api/patients/{id} -> Removes a patient record (requires authentication)
 
-- GET /patients/{id} → Retrieves patient details.
-- POST /patients → Creates a new patient.
-- PUT /patients/{id} → Updates patient info.
-- DELETE /patients/{id} → Removes a patient record.
+All endpoints return structured JSON responses with appropriate HTTP status codes:
+- 200: Successful GET request
+- 201: Successful POST request
+- 400: Bad request (missing/invalid data)
+- 401: Unauthorized (missing/invalid token)
+- 404: Resource not found
+- 500: Internal server error
 
-All endpoints return structured JSON responses, and errors follow standard HTTP codes (400, 404, 422).
+### 3. Statelessness:
+The API is completely stateless:
+- Authentication is handled via JWT tokens in the Authorization header
+- No server-side sessions are maintained
+- All state is stored in the database
+- Cache is used for performance but doesn't maintain state
+- Each request is independent and contains all required data
 
-*Each request contains all the necessary information, with no session stored on the server.*
+### 4. HATEOAS Implementation:
+The API implements HATEOAS by including relevant links in responses:
+- Patient responses include links to their visits, prescriptions, and reports
+- Visit responses include links to related prescriptions and reports
+- Error responses include links to relevant resources and documentation
 
-- A GET request for a patient's visit history does not depend on a previous POST.
 
 ---
 
