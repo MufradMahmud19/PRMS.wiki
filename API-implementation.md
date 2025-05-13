@@ -56,15 +56,20 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Login     |/login     |Authenticate user and return access token| POST     |Yes          |
-|PatientCollection     |/patients     |Address of all patients| GET, POST           |Yes          |
-|PatientItem     |/patients/int:patient_id     |Address of a given patient| GET, PUT, DELETE     |Yes          |
-|VisitCollection     |/visits     |Address of all visits| GET, POST           |Yes          |
-|PatientItem     |/visits/int:visit_id     |Address of a given visit| GET, PUT, DELETE     |Yes          |
-|PrescriptionCollection     |/prescriptions     |Address of all prescriptions| GET, POST           |Yes          |
-|PrescriptionItem     |/prescriptions/int:prescription_id     |Address of a given prescription| PUT, DELETE     |Yes          |
-|ReportCollection     |/reports     |Address of all reports| GET, POST           |Yes          |
-|ReportItem     |/reports/int:report_id     |Address of a given report| PUT, DELETE     |Yes          |
+| Welcome | /api/ | Welcome page with API information | GET | Yes |
+| Login | /api/login | Authenticate user and return access token | POST | Yes |
+| Logout | /api/logout | Logout user and invalidate token | POST | Yes |
+| Setup Doctors | /api/setup-doctors | Initialize test doctor accounts | POST | Yes |
+| PatientCollection | /api/patients | Collection of all patients | GET, POST | Yes |
+| PatientItem | /api/patients/<int:patient_id> | Individual patient resource | GET, PUT, DELETE | Yes |
+| PatientVisits | /api/patients/<int:patient_id>/visits | Patient's visit history | GET | Yes |
+| PatientPrescriptions | /api/patients/<int:patient_id>/prescriptions | Patient's prescriptions | GET | Yes |
+| PatientReports | /api/patients/<int:patient_id>/reports | Patient's medical reports | GET | Yes |
+| VisitCollection | /api/visits | Collection of all visits | GET, POST | Yes |
+| VisitItem | /api/visits/<int:visit_id> | Individual visit resource | GET | Yes |
+| PrescriptionCollection | /api/prescriptions | Collection of all prescriptions | GET, POST | Yes |
+| ReportCollection | /api/reports | Collection of all reports | GET, POST | Yes |
+
 
 ---
 
