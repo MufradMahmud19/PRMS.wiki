@@ -222,7 +222,17 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2:
+
+The API uses URL converters for resource identification:
+
+- <int:patient_id>: Converts patient IDs to integers
+- <int:visit_id>: Converts visit IDs to integers
+- <int:prescription_id>: Converts prescription IDs to integers
+- <int:report_id>: Converts report IDs to integers
+
+These converters ensure proper type validation and automatic 404 responses for invalid IDs.
+
 
 ---
 
@@ -241,12 +251,21 @@ Write a short description of your JSON schemas, including key decision making fo
 
 :pencil2:
 
-FastAPI’s Pydantic models ensure valid data:
+The API implements validation at multiple levels:
 
-- patient_id: Must be a non-empty string.
-- visit_date: Enforced as a valid date (YYYY-MM-DD).
-- phone_number: Must be numeric and have a fixed length.
-- Validation prevents incomplete/malformed requests from reaching the database.
+1. Route-level validation:
+   - Required fields are checked (e.g., name, age, contact_info for patients)
+   - Data types are validated (e.g., patient_id must be integer)
+   - Empty values are rejected (e.g., diagnosis cannot be empty)
+
+2. Model-level validation:
+   - Database constraints ensure data integrity
+   - Foreign key relationships are enforced
+   - Unique constraints prevent duplicates
+
+3. Authentication validation:
+   - JWT tokens are validated for protected routes
+   - User roles are checked where necessary
 
 
 ---
@@ -266,9 +285,30 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 :pencil2:
 
-- GET /patients/{id}: Could be cached for 5-10 minutes to improve performance.
-- GET /patient_visit/{id}: Not cached due to frequent updates.
-- GET /prescription/{id}: Could be cached for longer durations as prescription details rarely change.
+The API implements caching for GET requests to improve performance:
+
+1. Patient-related endpoints:
+   - GET /api/patients: Cached for 1 minute
+   - GET /api/patients/{id}: Cached for 1 minute
+   - GET /api/patients/{id}/visits: Cached for 1 minute
+   - GET /api/patients/{id}/prescriptions: Cached for 1 minute
+   - GET /api/patients/{id}/reports: Cached for 1 minute
+
+2. Visit-related endpoints:
+   - GET /api/visits: Cached for 1 minute
+   - GET /api/visits/{id}: Cached for 1 minute
+
+3. Other endpoints:
+   - GET /api/prescriptions: Cached for 1 minute
+   - GET /api/reports: Cached for 1 minute
+   - GET /api/: Cached for 5 minutes
+
+### Cache invalidation occurs automatically when:
+- A patient is created, updated, or deleted
+- A visit is created
+- A prescription is created
+- A report is created
+
 
 ---
 
@@ -285,7 +325,33 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2:
+
+The API uses JWT-based authentication:
+
+1. Protected Resources:
+   - All patient operations (GET, POST, PUT, DELETE)
+   - All visit operations (GET, POST)
+   - All prescription operations (GET, POST)
+   - All report operations (GET, POST)
+   - Logout endpoint
+
+2. Public Resources:
+   - Welcome page
+   - Login endpoint
+   - Setup doctors endpoint
+
+3. Authentication Flow:
+   - Users login via POST /api/login with username/password
+   - Server returns JWT token
+   - Token must be included in Authorization header for protected routes
+   - Token is validated on each request
+   - Logout invalidates the token
+
+4. Test Users:
+   - dr_smith (password: password123)
+   - dr_smith_2 (password: password1234)
+   - dr_smith_3 (password: password12345)
 
 ---
 
