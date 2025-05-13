@@ -128,49 +128,27 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on  the main errors you have solved thanks to the functional tests.*
 
-## 🧪 Functional Testing Insights
+Through functional testing, we identified and resolved:
 
-Through systematic testing of our hypermedia API, we identified and resolved several critical issues:
+1. HATEOAS Link Issues:
+   - Fixed missing links in collection responses
+   - Corrected link generation in error responses
+   - Implemented proper link validation
 
----
+2. State Transition Testing:
+   - Verified proper resource creation flows
+   - Tested error recovery paths
+   - Validated authentication requirements
 
-### 🔗 Broken Link Consistency
+3. Error Handling:
+   - Standardized error responses with HATEOAS links
+   - Implemented proper HTTP status codes
+   - Added recovery links for common errors
 
-- **Issue:** Some `_links` pointed to deprecated endpoints (e.g., `/v1/visits` instead of `/v2/visits`).
-- **Fix:** Implemented dynamic URL generation in the `Hateoas` class using `request.host_url`.
-
----
-
-### 🛠️ Error Recovery Gaps
-
-- **Issue:** `404` responses lacked recovery links (e.g., no search suggestion for missing patients).
-- **Fix:** Added standardized error links:
-
-```json
-{
-  "error": "Patient not found",
-  "_links": {
-    "hospital:search": {
-      "href": "/patients?q={name}",
-      "templated": true
-    }
-  }
-}
-```
-
-### 🔄 State Transition Failures
-
-- **Issue:** `hospital:prescribe` links appeared before visit completion (invalid workflow).
-- **Fix:** Added state validation middleware to check `visit.status` before exposing actions.
-
-### 📚 Documentation Mismatches
-
-- **Issue:** Swagger docs showed `PUT` for prescriptions, but API expected `PATCH`.
-- **Fix:** Aligned OpenAPI spec with actual implementation and added automated spec testing.
-
-### Key Lesson
-
-Hypermedia constraints revealed workflow gaps that traditional unit tests missed. By validating link availability and state transitions, we improved both API robustness and client discoverability.
+4. Cache Invalidation:
+   - Fixed cache invalidation on resource updates
+   - Implemented proper cache headers
+   - Added cache control directives
 
 ---
 ## Justification on Hypermedia Implementation
@@ -193,61 +171,75 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 The chosen mediatype was `application/hal+json`. This is because it supports hypermedia navigation with built-in links and embedded resources while maintaining JSON compatibility.
 
-We have used custom linked relations under the namespace `hospital`. These custom relations describe specific medical actions in the API. The custom links are as follows,
+The chosen mediatype was `application/hal+json`. This was selected because:
+1. It provides a standardized way to include hypermedia controls in JSON responses
+2. It maintains compatibility with existing JSON clients
+3. It supports both links and embedded resources
+4. It has wide tooling support and documentation
+
+We have used custom linked relations under the namespace `hospital`. These custom relations describe specific medical actions in the API. The custom links are as follows:
 
 ### Patient
-- `hospital:add-patient`
-- `hospital:update-medical-history`
-- `hospital:transfer-patient`
+- `hospital:visits` - Links to a patient's visit history
+- `hospital:prescriptions` - Links to a patient's prescriptions
+- `hospital:reports` - Links to a patient's medical reports
 
 ### Visit
-- `hospital:schedule-visit` 
-- `hospital:cancel-visit`
-- `hospital:refer-to-specialist`
+- `hospital:prescribe` - Links to create a prescription for a visit
+- `hospital:add-report` - Links to create a report for a visit
+- `hospital:doctor` - Links to the doctor associated with the visit
 
-### Prescription
-- `hospital:prescribe-medication`
-- `hospital:adjust-dosage` 
-- `hospital:renew-prescription`
+### Error Recovery
+- `hospital:search` - Links to search functionality when a resource is not found
+- `hospital:validation-help` - Links to validation rules documentation
 
-### Report
-- `hospital:upload-report`
-- `hospital:share-report`
-- `hospital:archive-report`
+### These custom links were used because:
+1. They provide domain-specific semantics for medical workflows
+2. They make the API more self-documenting
+3. They help clients understand the available actions
+4. They maintain consistency with the medical domain terminology
+
+### Standard IANA relations used:
+- `self` - Links to the resource itself
+- `collection` - Links to collection resources
+- `item` - Links to individual resources
 
 These custom links were used because there are no standard IANA relations that are suitable for these specific medical workflows. The "self" relation was used to link back to each individual resource where appropriate.
 
 ### Connectedness
-Links between related resources are implemented through hypermedia controls. For example:
+1. Resource Links:
+   - Each patient resource links to its visits, prescriptions, and reports
+   - Each visit resource links to its prescriptions and reports
+   - All resources link back to their collections
 
-1. A **Patient** resource links to **Visit** and **Report** through:
-   - `hospital:schedule-visit`
-   - `hospital:upload-report`
+2. Error Recovery:
+   - All error responses include recovery links
+   - 404 responses include search suggestions
+   - 400 responses include validation help
 
-2. A **Visit** resource links to **Prescription** through:
-   - `hospital:prescribe-medication`
-   - `hospital:adjust-dosage`
+3. State Transitions:
+   - Clear paths between related resources
+   - Proper authentication flows
+   - Consistent error handling
 
-3. All error responses include recovery links like:
-   - `hospital:retry-action`
-   - `hospital:contact-support`
-
-Example response with links:
+Example of connectedness in a patient response:
 ```json
 {
   "_links": {
-    "self": { "href": "/patients/123" },
-    "hospital:schedule-visit": {
-      "href": "/visits",
-      "method": "POST"
-    },
-    "hospital:medical-history": {
-      "href": "/patients/123/history",
-      "method": "GET" 
-    }
+    "self": { "href": "/api/patients/123" },
+    "hospital:visits": { "href": "/api/patients/123/visits" },
+    "hospital:prescriptions": { "href": "/api/patients/123/prescriptions" },
+    "hospital:reports": { "href": "/api/patients/123/reports" }
   }
 }
 ```
+
+### This implementation ensures that:
+1. Clients can discover all available actions
+2. Resources are properly connected
+3. Error recovery is possible
+4. The API is self-documenting
+
 ---
 
 # RESTful API documentation
