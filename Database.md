@@ -77,54 +77,62 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *Table 1: Patient*
+:pencil2: *Table 1: User*
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|patient_id|INT|Auto Increment|Unique identifier for a patient|Unique, Not Null|Primary Key| 
-|name|VARCHAR|Not Null|Patient's full name||| 
-|age|INT|Not Null|Patient's age|||
-|contact_info|VARCHAR||Contact information (email/phone)|Nullable|| 
+| user_id | INTEGER | Auto Increment | Unique identifier for a user | Unique, Not Null | Primary Key |
+| username | VARCHAR(80) | Not Null | Username for authentication | Unique | |
+| password_hash | VARCHAR(128) | Not Null | Encrypted password | | |
+| role | VARCHAR(50) | Not Null | User role (doctor, nurse, admin) | | |
 
-*Table 2: Patient Visit History*
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|visit_id|INT|Auto Increment|Unique identifier for visit|Unique, Not Null|Primary Key|
-|patient_id|INT|Not Null|Links to patient record|Not Null|Foreign Key to Patient table (Patient -> Visit History)|
-|visit_date|DATE|Not Null|Date of the visit|||
-|doctor_id|INT||Doctor handling the visit|Not Null|Foreign Key to User table (User -> Visit History)|
-|diagnosis|TEXT||Diagnosis details|||
-
-*Table 3: Prescription*
+*Table 2: Patient*
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|prescription_id|INT|Auto Increment|Unique prescription identifier|Unique, Not Null|Primary Key|
-|patient_id|INT|Foreign Key to Patient table|Patient receiving prescription|Not Null|Patient -> Prescription|
-|drug_name|VARCHAR|Not Null|Name of the drug|||
-|dose/s|VARCHAR|Not Null|Dose/s of the drug|||
-|duration|INT|Not Null|Duration of the prescription|||
-
-*Table 4: Reports*
-
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|report_id|INT|Auto Increment|Unique report identifier|Unique, Not Null|Primary Key|
-|patient_id|INT|Not Null|Report linked to a patient|Not Null|Foreign Key to Patient table (Patient -> Reports)|
-|report_type|VARCHAR|Not Null|Type of report (for example: lab test)|||
-|report_data|TEXT|Not Null|Data within the report|||
+| id | INTEGER | Auto Increment | Unique identifier for a patient | Unique, Not Null | Primary Key |
+| name | VARCHAR(100) | Not Null | Patient's full name | | |
+| age | INTEGER | Not Null | Patient's age | | |
+| contact_info | VARCHAR(100) | Not Null | Contact information | | |
+| created_at | DATETIME | | Record creation timestamp | Default: current_timestamp | |
+| updated_at | DATETIME | | Record update timestamp | Default: current_timestamp, On Update: current_timestamp | |
 
 
-*Table 5: User*
+*Table 3: Visit*
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|user_id|INT|Auto Increment|Unique user identifier|Unique, Not Null|Primary Key|
-|username|VARCHAR|Unique, Not Null|Username for authentication|Unique||
-|password_hash|VARCHAR|Not Null|Encrypted password|||
-|role|VARCHAR|Not Null|Roles (for example: doctor, nuerse, etc.)|||
+| visit_id | INTEGER | Auto Increment | Unique identifier for visit | Unique, Not Null | Primary Key |
+| patient_id | INTEGER | Not Null | Links to patient record | | Foreign Key to Patient(id) |
+| doctor_id | INTEGER | Not Null | Doctor handling the visit | | Foreign Key to User(user_id) |
+| visit_date | DATETIME | Not Null | Date and time of the visit | Default: current_timestamp | |
+| diagnosis | TEXT | | Diagnosis details | | |
+
+
+*Table 4: Prescription*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+| prescription_id | INTEGER | Auto Increment | Unique prescription identifier | Unique, Not Null | Primary Key |
+| patient_id | INTEGER | Not Null | Patient receiving prescription | | Foreign Key to Patient(id) |
+| doctor_id | INTEGER | Not Null | Prescribing doctor | | Foreign Key to User(user_id) |
+| visit_id | INTEGER | | Associated visit | | Foreign Key to Visit(visit_id) |
+| drug_name | VARCHAR(100) | Not Null | Name of the drug | | |
+| dosage | VARCHAR(50) | Not Null | Dosage of the drug | | |
+| duration | INTEGER | Not Null | Duration in days | | |
+
+
+*Table 5: Report*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+| report_id | INTEGER | Auto Increment | Unique report identifier | Unique, Not Null | Primary Key |
+| patient_id | INTEGER | Not Null | Report linked to a patient | | Foreign Key to Patient(id) |
+| report_type | VARCHAR(50) | Not Null | Type of report | | |
+| report_data | TEXT | Not Null | Data within the report | | |
+| created_at | DATETIME | | Report creation timestamp | Default: current_timestamp | |
+
 
 <div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Database_relationships.png" alt="Relations_among_concepts" height="400">
