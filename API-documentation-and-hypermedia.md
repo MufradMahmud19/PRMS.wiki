@@ -287,9 +287,10 @@ The API documentation can be found at: [http://127.0.0.1:5001/api/docs/](http://
 ---
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-- Used AI to correct our coding problems (DeepSeek, ChatGPT)
-- Used AI for GitHub formatting (DeepSeek)
-- Used AI for visualizing the API hypermedia relationships (DeepSeek)
+- Used AI to correct our coding problems (DeepSeek, ChatGPT),
+- For GitHub formatting (DeepSeek),
+- For visualizing the API hypermedia relationships (DeepSeek),
+- For generating diagram in a presentive way (Napkin AI).
 
 ---
 
