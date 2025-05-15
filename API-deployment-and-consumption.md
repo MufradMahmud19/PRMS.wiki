@@ -99,7 +99,7 @@ Provide a use case diagram of your application. For each case, specify which is 
         - Monitor patient age distribution
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/use_case_diagram.png" alt="PRMS use case diagram" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Use_case_diagram.png" alt="PRMS use case diagram" height="400">
   <p><i>Figure: Use Case Diagram. </p>
 </div>
 
