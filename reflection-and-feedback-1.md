@@ -67,7 +67,12 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+:pencil2: * Sure! Here’s a concise, main-point version:
+
+---
+
+To improve the RESTful API, I would add OAuth2 security, better error handling, and support for pagination and filtering to enhance security, usability, and performance. For the client app, I’d improve the UI responsiveness, add real-time updates, and enable offline support to boost user experience and reliability. These improvements ensure a more secure, scalable, and user-friendly system.
+ For future work, I plan to integrate AI components, such as large language models, to enhance customer service capabilities. Improving deployment by setting up robust CI/CD pipelines and using scalable cloud platforms will ensure smoother and more reliable releases. Additionally, incorporating advanced AI-driven features can automate support and provide smarter user interactions.*
 
 ---
 
@@ -79,6 +84,10 @@ Explain how you would improve your RESTful API and your client application. Try 
 The hands-on tasks improved my proficiency with terminal commands and Linux, both of which are vital in backend and deployment scenarios. I also developed a solid grasp of database operations and got exposure to platforms like CSC Rahti and Puhti, which simulate real-world cloud environments.
 
 Another major takeaway was learning to work efficiently in a collaborative development environment. Managing documentation, GitHub repositories, and wikis taught me valuable project and version control skills that are essential in the tech industry.
+
+
+Throughout the project, I learned how to manage team roles effectively and plan RESTful APIs with clear endpoint structures. I gained experience in designing database schemas and implementing APIs using Flask. I also learned to document APIs using Swagger and understood the role of hypermedia in enhancing API usability. Deploying the project on CSC Rahti helped me grasp real-world deployment practices. The reflection phase allowed me to assess both individual and team performance. Through extra work, I explored advanced practices like modular design and CI/CD concepts. Lastly, project management and exercises improved my GitHub workflow, Linux command usage, and overall collaboration skills.
+
 
 I'm especially grateful to Mr. Mika Oja and Mr. Ivan Sanchez Milara for their insightful support throughout our project sessions. Their feedback guided us toward building more scalable and practical solutions, helping bridge the gap between academic learning and real-world applications.</strong>
 </summary>
