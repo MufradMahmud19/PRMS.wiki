@@ -74,7 +74,13 @@ Explain how you would improve your RESTful API and your client application. Try 
 ## Lessons learnt
 <details>
 <summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
+:bookmark_tabs:&nbsp;&nbsp;<strong>This course has been incredibly enriching—I picked up a wide range of skills that align closely with industry practices, especially in web development with Flask. I learned to build and manage RESTful APIs, perform CRUD operations, and use Swagger effectively for API documentation and testing. Our team discussions and design planning sessions really helped me understand how to structure system workflows and think from an architectural perspective.
+
+The hands-on tasks improved my proficiency with terminal commands and Linux, both of which are vital in backend and deployment scenarios. I also developed a solid grasp of database operations and got exposure to platforms like CSC Rahti and Puhti, which simulate real-world cloud environments.
+
+Another major takeaway was learning to work efficiently in a collaborative development environment. Managing documentation, GitHub repositories, and wikis taught me valuable project and version control skills that are essential in the tech industry.
+
+I'm especially grateful to Mr. Mika Oja and Mr. Ivan Sanchez Milara for their insightful support throughout our project sessions. Their feedback guided us toward building more scalable and practical solutions, helping bridge the gap between academic learning and real-world applications.</strong>
 </summary>
 
 <bloquote>
@@ -87,7 +93,8 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+:pencil2: *If I were to start the project after completing this course, I would focus more on planning the system architecture upfront, use Flask blueprints for better modularity, and implement automated testing early. I’d also define clearer API contracts using Swagger from the beginning and set up CI/CD pipelines to streamline deployment. With the experience gained, I’d manage version control and team collaboration more efficiently, ensuring smoother development flow.
+*
 
 ---
 
@@ -108,7 +115,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: *Overall, the project wasn’t too difficult, but the most challenging part was aligning team workflows and ensuring consistent communication, especially during the early design phases. Integrating CSC Rahti and understanding the deployment process also took some effort initially. On the other hand, implementing Flask-based CRUD operations and setting up the API structure felt quite straightforward, thanks to the clear course content. Once the groundwork was laid, the development process went smoothly.*
 
 ---
 
@@ -128,7 +135,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: *In my opinion, this course is already very well-structured and thoughtfully designed. As someone with a growing interest in web development and practical tools like Flask, I found the content highly relevant and informative. I was introduced to many new terms and concepts that deepened my understanding. This is by far the most comprehensive and well-constructed course I’ve taken so far. It clearly reflects the insights of an industry expert. Thank you for such a valuable learning experience.*
 
 ---
 
