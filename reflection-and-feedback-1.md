@@ -67,10 +67,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: * Sure! Here’s a concise, main-point version:
-
----
-
+:pencil2: * 
 To improve the RESTful API, I would add OAuth2 security, better error handling, and support for pagination and filtering to enhance security, usability, and performance. For the client app, I’d improve the UI responsiveness, add real-time updates, and enable offline support to boost user experience and reliability. These improvements ensure a more secure, scalable, and user-friendly system.
  For future work, I plan to integrate AI components, such as large language models, to enhance customer service capabilities. Improving deployment by setting up robust CI/CD pipelines and using scalable cloud platforms will ensure smoother and more reliable releases. Additionally, incorporating advanced AI-driven features can automate support and provide smarter user interactions.*
 
