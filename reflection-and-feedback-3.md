@@ -177,7 +177,9 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2:
+
+I had issues when developing the test cases and making it work. Making the front end client app also proved to be quite a good amount of trouble for me. I had some difficulties with the course schedule as it was long but I tried to take part in most activities. Also during the course of making the auxiliary service, I have to undergo extensive trials and errors. Also, cannot improve the test coverage part fluently, even though, struggling as in many other ways.
 
 ---
 
