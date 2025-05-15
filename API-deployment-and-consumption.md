@@ -487,6 +487,10 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 
 ## Use of AI
+Used AI,
+- For formatting Github, for sorting and bringing and solving the mistakes of codes. (ChatGPT)
+- For making the diagrams visually appealing. (Napkin AI)
+
 
 ---
 
@@ -497,8 +501,6 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Main API Development (Flask backend, database models, authentication), API Documentation & Testing, Database Design & Implementation, API Security Implementation, Dashboard UI/UX Design, Frontend Testing & Debugging, Analytics Service Development|Mufrad Mahmud|35 hours|
+|Client Application Development (HTML, CSS, JavaScript), Responsive Design Implementation, Code Review and integration, Final Testing|Md. Noman|20 hours|
+|Data Analysis & Reporting, Project Documentation & Wiki|Siraj Us Salekin|15 hours|
