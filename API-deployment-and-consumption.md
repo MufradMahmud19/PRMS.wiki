@@ -299,7 +299,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with prescription.png" alt="aps" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with prescription .png" alt="aps" height="400">
   <p><i>Figure: View patient with prescription </p>
 </div>
 
@@ -314,7 +314,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with report.png" alt="vrp" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient and report.png" alt="vrp" height="400">
   <p><i>Figure: View patient with report </p>
 </div>
 
