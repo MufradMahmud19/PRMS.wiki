@@ -185,7 +185,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 :pencil2:
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/screen_workflow.png" alt="PRMS GUI" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/gui.jpg" alt="PRMS GUI" height="400">
   <p><i>Figure: Diagram of the client layout. </p>
 </div>
 
