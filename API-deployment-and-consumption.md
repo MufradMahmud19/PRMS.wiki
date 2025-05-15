@@ -440,7 +440,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 <div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Client_design_gui.png" alt="PRMS screen workflow" height="400">
-  <p><i>Figure: Screen workflow. </p>
+  <p><i>Figure: Auxiliary service screen workflow. </p>
 </div>
 
 ---
