@@ -175,35 +175,38 @@ This section is important because it outlines the concepts that you will later i
 
 :pencil2:
 
-The current concepts section is good but needs better organization and a clearer diagram. I suggest:
+The Patient Record Management System (PRMS) revolves around several core concepts that model real-world healthcare entities and their interactions. These concepts form the backbone of the API design and guide the implementation of resources.
 
 # Main Concepts
 
 ## Core Entities
 1. **Patient**
-   - Primary entity representing healthcare recipients
-   - Contains personal and medical information
-   - Serves as the central reference point for all medical records
+   - Represents an individual receiving healthcare services.
+   - Holds personal details such as name, age, and contact information.
+   - Serves as the central reference point linking all medical data associated with the individual.
+   - Each patient may have multiple visits, prescriptions, and reports.
 
 2. **Visit**
-   - Records patient encounters with healthcare providers
-   - Links diagnoses, prescriptions, and reports
-   - Maintains chronological medical history
+   - Represents a medical encounter between a patient and a healthcare provider (doctor).
+   - Contains details such as visit date, diagnosis, and attending doctor.
+   - Acts as a container linking related medical activities such as prescriptions issued and reports generated during or after the visit.
+   - Visits maintain a chronological medical history for each patient.
 
 3. **Prescription**
-   - Manages medication orders
-   - Links to specific visits and patients
-   - Tracks dosage and duration information
+   - Represents medication or treatment orders given to a patient during a visit.
+   - Tracks specific drugs prescribed, dosage, and treatment duration.
+   - Linked directly to both a patient and a specific visit to maintain clear context of care.
 
 4. **Report**
-   - Stores medical test results and findings
-   - Associates with specific patients and visits
-   - Maintains chronological record of medical assessments
+   - Contains medical test results, imaging findings, or other clinical assessments.
+   - Associated with a patient and often linked to a particular visit or clinical episode.
+   - Provides a chronological record of medical evaluations and supports longitudinal care.
 
 5. **User**
-   - Represents healthcare providers and staff
-   - Manages authentication and authorization
-   - Controls access to patient data
+   - Represents healthcare providers and administrative staff using the system.
+   - Includes doctors, nurses, and administrators, each with defined roles and permissions.
+   - Responsible for managing patient data, issuing visits, prescriptions, and reports.
+   - Handles authentication and access control to ensure secure and compliant data management.
 
 <div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Relations_among_concepts.jpg" alt="Relations_among_concepts" height="400">
