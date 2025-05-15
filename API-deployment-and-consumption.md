@@ -248,8 +248,74 @@ Draw the screen workflow of your client (which are the possible screens that you
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 
 <div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/login.png" alt="login" height="400">
+  <p><i>Figure: Login </p>
+</div>
+
+<div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/homepage.png" alt="home" height="400">
-  <p><i>Figure: Homepage. </p>
+  <p><i>Figure: Homepage </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/add new patient.png" alt="addnp" height="400">
+  <p><i>Figure: Add New Patient </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/patients.png" alt="addnp" height="400">
+  <p><i>Figure: Patients Page </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/edit patient.png" alt="editnp" height="400">
+  <p><i>Figure: Edit Patients </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/add visit.png" alt="addvs" height="400">
+  <p><i>Figure: Add Visit </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/visit.png" alt="vs" height="400">
+  <p><i>Figure: Visit Page </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with visit.png" alt="vs" height="400">
+  <p><i>Figure: View patient with visit </p>
+</div>
+
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/add prescription.png" alt="addps" height="400">
+  <p><i>Figure: Add prescription </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/prescription page.png" alt="vs" height="400">
+  <p><i>Figure: Prescription Page </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with prescription.png" alt="vs" height="400">
+  <p><i>Figure: View patient with prescription </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/add report.png" alt="addrp" height="400">
+  <p><i>Figure: Add report </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/report page.png" alt="vs" height="400">
+  <p><i>Figure: Report Page </p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with report.png" alt="" height="400">
+  <p><i>Figure: View patient with report </p>
 </div>
 
 ---
