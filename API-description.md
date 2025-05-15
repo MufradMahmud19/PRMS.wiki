@@ -234,22 +234,24 @@ Describe at least one client and one service that could use your Web API. You mu
 # API Uses
 
 ## Human-Usable Client
-### Doctor's Dashboard
-- **Purpose**: Enable doctors to manage patient care
+### Client: Doctor's Dashboard
+- **Purpose**: This enables doctors to efficiently manage patient care, including viewing patient records, recording visits, and managing prescriptions. It provides a user-friendly interface tailored for healthcare professionals to streamline daily workflows.
+
 - **API Usage**:
-  - Authentication: `POST /api/login`
-  - Patient Management: `GET /api/patients`
-  - Visit Creation: `POST /api/visits`
-  - Prescription Management: `POST /api/prescriptions`
+  - Authentication: Doctors authenticate via `POST /api/login` to obtain an access token for authorized requests.
+  - Patient Management: Retrieves patient lists and details using `GET /api/patients` and `GET /api/patients/<patient_id>`.
+  - Visit Creation: Doctors record new patient visits through `POST /api/visits`, submitting relevant visit details such as diagnosis and associated patient/doctor IDs.
+  - Prescription Management: Doctors create and update prescriptions with `POST /api/prescriptions` and `PUT /api/prescriptions/<prescription_id>`.
 
 ## Machine-to-Machine Service
 
-### Hospital Management System
-- **Purpose**: Integrate with existing hospital systems
+### Service: Hospital Management System (HMS) Integration
+- **Purpose**: This service integrates the hospital’s existing management systems with the Patient Record Management System (PRMS) to facilitate automated data synchronization and reporting, ensuring consistent and up-to-date patient information across platforms.
+
 - **API Usage**:
-  - Data Synchronization: `GET /api/patients`
-  - Report Generation: `GET /api/reports`
-  - Visit Tracking: `GET /api/visits`
+  - Data Synchronization: Retrieves up-to-date patient data via `GET /api/patients` to synchronize HMS records.
+  - Report Generation: Accesses patient reports using `GET /api/reports` for analytical and administrative purposes.
+  - Visit Tracking: Monitors patient visits by calling `GET /api/visits` to track patient interactions and clinical history.
 
 
 ---
@@ -270,31 +272,29 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-
-
 :pencil2: 
 
 ## Health API (FHIR - Fast Healthcare Interoperability Resources)
 
 **API Overview:**  
-As a standard API for healthcare data exchange FHIR enables wide adoption in order to enhance health systems interoperability. This interface provides RESTful functionality which enables users to control healthcare data including patient information together with medication records and clinic data.
+FHIR is a standardized API designed to facilitate healthcare data exchange and interoperability across health systems. It provides a RESTful interface that enables clients to manage healthcare data such as patient information, medication records, and clinical encounters.
 
 **Functionality Provided:**
 
 - **Patient Information:**  
-  - Retrieving patient records (`GET /Patient/{id}`)
-  - Creating new records (`POST /Patient`)
-  - Updating records (`PUT /Patient/{id}`)
-  - Deleting records (`DELETE /Patient/{id}`)
+  - Retrieve patient records (`GET /Patient/{id}`)
+  - Create new records (`POST /Patient`)
+  - Update records (`PUT /Patient/{id}`)
+  - Delete records (`DELETE /Patient/{id}`)
   
 - **Clinical Data:**  
-  - Retrieving and manage encounter, condition, and medication details.
+  - Retrieve and manage encounter, condition, and medication details.
 
 - **Search:**  
-  - Searching for patients and clinical records based on various criteria (`GET /Patient?name={name}`).
+  - Search for patients and clinical records based on various criteria (`GET /Patient?name={name}`).
 
 **API Type:**  
-The FHIR system works as a CRUD REST API which performs basic HTTP methods on healthcare resources. The CRUD REST API enables create, read, update and delete operations for healthcare resources including patient records and clinical data through GET POST PUT DELETE HTTP requests. Standard RESTful principles underpin its operation while it dispenses with RPC functionality to provide easy consumption across multiple clients.
+FHIR is a CRUD REST API, as it exposes resources through standard HTTP methods (GET, POST, PUT, DELETE) to perform create, read, update, and delete operations on healthcare data. It adheres to RESTful principles with resource-based URLs but does not primarily use RPC or hypermedia-driven interactions, focusing instead on straightforward resource manipulation.
 
 **Example Client:**  
 
