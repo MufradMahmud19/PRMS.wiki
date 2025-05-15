@@ -247,6 +247,11 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/homapage.png" alt="home" height="400">
+  <p><i>Figure: Homepage. </p>
+</div>
+
 ---
 
 
