@@ -156,7 +156,9 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: I have learned so many things, to be honest. If I start, then I have to say, use of RESTful API, CRUD operations, how to make Swagger work properly, how to design various operations through discussions, and learning how to ideate designs of a system. From the exercises, I have learned a lot of things about the terminals, as well as Linux stuff. I have understood how the databases work properly as well as CSC Rahti and Puota. Also, maintaining a team and playing as a team player, as well as documentation and managing GitHub wikis and the repository smoothly, was also learned. These sorts of new and interesting things (most importantly, something new) were learned by me through this course. I wish my best to the support team, Mr. Mika Oja and Mr. Ivan Sanchez Milara, for their utmost support during our discussion sessions with the project. They helped us a lot by pointing out what could have been done better.
+:pencil2: 
+
+I have learned so many things, to be honest. If I start, then I have to say, use of RESTful API, CRUD operations, how to make Swagger work properly, how to design various operations through discussions, and learning how to ideate designs of a system. From the exercises, I have learned a lot of things about the terminals, as well as Linux stuff. I have understood how the databases work properly as well as CSC Rahti and Puota. Also, maintaining a team and playing as a team player, as well as documentation and managing GitHub wikis and the repository smoothly, was also learned. These sorts of new and interesting things (most importantly, something new) were learned by me through this course. I wish my best to the support team, Mr. Mika Oja and Mr. Ivan Sanchez Milara, for their utmost support during our discussion sessions with the project. They helped us a lot by pointing out what could have been done better.
 
 ---
 
