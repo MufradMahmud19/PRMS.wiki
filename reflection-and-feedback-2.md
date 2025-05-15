@@ -154,6 +154,7 @@ Comment where you encountered the main difficulties while doing your project wor
 ---
 
 :pencil2: *Write here your text*
+
 I faced difficulty with writing the test cases and making it work. I also had good amount of difficulty with making the front end client app work.I faced some challenges with the course timeline as it was too long but I tried to participate in most activities.
 ---
 
