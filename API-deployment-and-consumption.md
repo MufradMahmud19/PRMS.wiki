@@ -278,12 +278,12 @@ Draw the screen workflow of your client (which are the possible screens that you
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/visit.png" alt="vs" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/visits.png" alt="vs" height="400">
   <p><i>Figure: Visit Page </p>
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with visit.png" alt="vs" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with visit.png" alt="vvs" height="400">
   <p><i>Figure: View patient with visit </p>
 </div>
 
@@ -294,12 +294,12 @@ Draw the screen workflow of your client (which are the possible screens that you
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/prescription page.png" alt="vs" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/prescription page.png" alt="ps" height="400">
   <p><i>Figure: Prescription Page </p>
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with prescription.png" alt="vs" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with prescription.png" alt="aps" height="400">
   <p><i>Figure: View patient with prescription </p>
 </div>
 
@@ -309,12 +309,12 @@ Draw the screen workflow of your client (which are the possible screens that you
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/report page.png" alt="vs" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/report page.png" alt="rp" height="400">
   <p><i>Figure: Report Page </p>
 </div>
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with report.png" alt="" height="400">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/view patient with report.png" alt="vrp" height="400">
   <p><i>Figure: View patient with report </p>
 </div>
 
