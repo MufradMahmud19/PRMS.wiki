@@ -210,8 +210,8 @@ Draw the screen workflow of your client (which are the possible screens that you
 :pencil2:
 
 <div align="center">
-  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Client_design_gui.png" alt="PRMS screen workflow" height="400">
-  <p><i>Figure: Screen workflow. </p>
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/client_sc_dg.png" alt="PRMS screen workflow" height="400">
+  <p><i>Figure: Client screen workflow. </p>
 </div>
 
 ## Client implementation
