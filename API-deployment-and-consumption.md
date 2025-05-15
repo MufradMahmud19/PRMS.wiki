@@ -97,12 +97,18 @@ Provide a use case diagram of your application. For each case, specify which is 
         - Check daily visit statistics
         - View prescription analysis
         - Monitor patient age distribution
+     
+     3. Actors:
+        - Hospital Administrator
+        - Medical Staff
+        - Analytics Service
+
 
 <div align="center">
   <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Use_case_diagram.png" alt="PRMS use case diagram" height="400">
   <p><i>Figure: Use Case Diagram. </p>
 </div>
-
+     
 ---
 
 
@@ -122,7 +128,12 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2:
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/screen_workflow.png" alt="PRMS GUI" height="400">
+  <p><i>Figure: Diagram of the client layout. </p>
+</div>
 
 ---
 
@@ -142,7 +153,12 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2:
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/Client_design_gui.png" alt="PRMS screen workflow" height="400">
+  <p><i>Figure: Screen workflow. </p>
+</div>
 
 ## Client implementation
 
@@ -222,7 +238,12 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+:pencil2:
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/auxiliary_service_implementation_flowchart.png" alt="PRMS auxilisry service flow" height="400">
+  <p><i>Figure: Auxiliary service implementation flowchart.</p>
+</div>
 
 ---
 ## Auxiliary service implementation
