@@ -63,7 +63,61 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+:pencil2:
+
+The Medical Analytics Dashboard is a web-based client application designed to provide healthcare professionals with real-time insights and analytics about their medical practice. This application serves as a comprehensive visualization tool that helps medical practitioners make data-driven decisions and improve patient care.
+
+### Goals
+- Provide real-time analytics and insights into patient demographics, visit patterns, and prescription trends
+- Enable healthcare professionals to monitor and optimize their practice's performance
+- Facilitate data-driven decision making through interactive visualizations
+- Track and analyze prescription patterns and drug usage
+- Monitor doctor workload and patient visit trends
+
+### Key Features
+1. **Patient Statistics**
+   - Total patient count
+   - Average patient age
+   - Age distribution analysis
+   - Demographic insights
+
+2. **Visit Trends Analysis**
+   - Daily visit tracking
+   - Visit pattern visualization
+   - Average daily visits calculation
+   - Historical visit data analysis
+
+3. **Prescription Analytics**
+   - Total prescription count
+   - Unique drug tracking
+   - Most prescribed drugs analysis
+   - Prescription duration patterns
+
+4. **Doctor Workload Monitoring**
+   - Individual doctor performance metrics
+   - Visit and prescription counts per doctor
+   - Diagnosis tracking
+   - Workload distribution analysis
+
+### API Integration
+The client application interacts with a RESTful API that provides:
+- Patient data management
+- Visit records
+- Prescription information
+- Doctor workload data
+
+The API endpoints used include:
+- `/api/patients` - Patient information
+- `/api/visits` - Visit records
+- `/api/prescriptions` - Prescription data
+- `/api/doctors` - Doctor information
+
+### User Benefits
+- Real-time access to practice analytics
+- Improved decision-making through data visualization
+- Better resource allocation based on workload analysis
+- Enhanced patient care through prescription pattern analysis
+- Efficient practice management through comprehensive analytics
 
 ---
 
@@ -218,7 +272,75 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2:
+
+The Medical Analytics Service is an autonomous auxiliary service that works in conjunction with the main medical practice API to provide advanced analytics and data processing capabilities. This service operates independently to perform complex calculations and data transformations without impacting the main API's performance.
+
+### Goals
+- Process and analyze large datasets from the main API
+- Generate comprehensive analytics and statistics
+- Provide real-time data visualization
+- Perform automated data aggregation and processing
+- Support decision-making through advanced analytics
+
+### Service Capabilities
+1. **Data Processing**
+   - Automated data aggregation from multiple endpoints
+   - Real-time data transformation
+   - Statistical analysis and calculations
+   - Trend identification and pattern recognition
+
+2. **Analytics Generation**
+   - Patient statistics computation
+   - Visit trend analysis
+   - Prescription pattern analysis
+   - Doctor workload calculations
+
+3. **API Integration**
+   - Seamless communication with the main API
+   - Secure data fetching and processing
+   - Token-based authentication
+   - Error handling and recovery
+
+### Key Features
+1. **Patient Analytics**
+   - Age distribution analysis
+   - Demographic statistics
+   - Patient count tracking
+   - Average age calculations
+
+2. **Visit Analysis**
+   - Daily visit tracking
+   - Visit pattern analysis
+   - Average visit calculations
+   - Historical trend analysis
+
+3. **Prescription Analytics**
+   - Drug usage tracking
+   - Prescription duration analysis
+   - Most prescribed drugs identification
+   - Unique drug counting
+
+4. **Doctor Workload Analysis**
+   - Visit count per doctor
+   - Prescription distribution
+   - Diagnosis tracking
+   - Performance metrics
+
+### Technical Implementation
+- Built with Flask framework
+- RESTful API integration
+- Secure token-based authentication
+- Real-time data processing
+- Error handling and logging
+- Environment-based configuration
+
+### Benefits
+- Reduced load on main API
+- Enhanced data processing capabilities
+- Real-time analytics generation
+- Improved system performance
+- Scalable architecture
 
 ---
 
