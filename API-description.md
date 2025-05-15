@@ -62,240 +62,92 @@ A really short version of an overview for the RESTful Web API could be:
 
 :pencil2: 
 
-*API  descriptions are  here*
+The Patient Record Management System (PRMS) exposes a RESTful API designed to facilitate secure and efficient management of patient records, medical visits, prescriptions, and reports. All API endpoints are organized under the /api URL prefix and return JSON responses. Authentication is managed via JWT tokens, ensuring secure access to protected resources.
 
-## Patient APIs
+The API emphasizes on,
+- Resource addressability: Each core entity (Patient, Visit, Prescription, Report) is uniquely addressable via its own URL.
 
-### 1. Create a New Patient
-**POST** `/patients`
+- Uniform interface: Standard HTTP methods (GET, POST, PUT, DELETE) are used consistently for CRUD operations.
 
-**Description:** Creates a new patient record .
+- Statelessness: The server does not maintain session state between requests. Authentication is token-based.
 
-### 2. Retrieve All Patients
-**GET** `/patients`
+- Hypermedia support: Some responses include HATEOAS links guiding clients on available next actions.
 
-**Description:** Retrieves a list of all patient records.
+- Caching: Read-heavy endpoints leverage caching for improved performance, with proper invalidation strategies on data changes.
 
-### 3. Retrieve a Specific Patient
-**GET** `/patients/{pk}`
+## Authentication and User Management
 
-**Description:** Retrieves a specific patient record by primary key.
+### Login (POST /api/login)
+Users authenticate by sending their username and password. Upon successful validation, the server responds with a JWT access token and user information. This token must be included in the Authorization header for subsequent protected requests.
 
-**Path Parameter:**
-- `pk`: (string) Primary key of the patient.
+### Logout (POST /api/logout)
+This endpoint allows users to log out. Since JWT tokens are stateless, this endpoint serves as a client-side signal without invalidating tokens on the server.
 
-### 4. Delete a Patient Record
-**DELETE** `/patients/{pk}`
+### Setup Doctors (POST /api/setup-doctors)
+This special endpoint is used for initial data setup in development or testing environments. It creates default doctor user accounts (dr_smith, dr_smith_2, dr_smith_3) with predefined passwords. Existing doctor records with these usernames are first deleted to ensure a clean state.
 
-**Description:** Deletes a specific patient record by primary key.
+## Patient Management
 
-**Path Parameter:**
-- `pk`: (string) Primary key of the patient.
+The API allows full lifecycle management of patient records,
+- Retrieve all patients (GET /api/patients): Returns a list of all patients with basic details. This endpoint is cached for 60 seconds to improve performance.
 
-### 5. Search for Patients
-**GET** `/search/{value}`
+- Create patient (POST /api/patients): Allows creating a new patient by supplying required fields (name, age, contact_info). On success, the patients list cache is invalidated to keep data consistent.
 
-**Description:** Searches for patient records in Redis using a key:value format.
+- Retrieve single patient (GET /api/patients/{patient_id}): Fetches detailed information for a specific patient. Response data is cached per patient ID.
 
-**Path Parameter:**
-- `value`: (string) The key-value pair to search for in the format `key:value`.
+- Update patient (PUT /api/patients/{patient_id}): Updates patient details such as name, age, and contact information. Both the individual patient cache and patients list cache are invalidated on update.
 
+- Delete patient (DELETE /api/patients/{patient_id}): Deletes the patient record and invalidates related caches.
 
+- Related Data Access: For a given patient, related medical data can be accessed via nested routes,
+    - Visits: /api/patients/{patient_id}/visits
+    - Prescriptions: /api/patients/{patient_id}/prescriptions
+    - Reports: /api/patients/{patient_id}/reports
+    - Each of these routes returns all associated records, cached to optimize repeated requests.
 
-## Patient Visit History APIs
+## Visit Management
 
-### 1. Create a New Patient Visit
-**POST** `/patient_visit`
+Visits represent encounters between patients and healthcare providers. The API supports,
+- List all visits (GET /api/visits): Returns all visits in the system with associated patient and doctor details. Cached to improve response times.
 
-**Description:** Creates a new patient visit history entry.
+- Create a visit (POST /api/visits): Records a new visit, automatically setting the current date/time as the visit timestamp. Requires patient and doctor IDs along with a diagnosis. On creation, relevant caches are invalidated.
 
-**Request Body:**
-- `id`: Patient ID.
-- Additional fields like `gender_code`, `visit_date`, `doctor_id`, `diagnosis`, `prescription_id`, etc will be recived from (/patients/{pk}).
+- Retrieve visit details (GET /api/visits/{visit_id}): Returns details of a specific visit along with HATEOAS links for possible next actions such as adding prescriptions or reports.
 
-### 2. Get Patient Visit History by Patient ID
-**GET** `/patient_visit/{patient_id}`
+## Prescription Management
 
-**Description:** Retrieves all visit history records for a specific patient.
+Prescriptions track medication orders linked to visits,
+- List all prescriptions (GET /api/prescriptions): Returns all prescription records. Cached for performance.
 
-**Path Parameter:**
-- `patient_id`: ID of the patient.
+- Create prescription (POST /api/prescriptions): Creates a new prescription and automatically generates an associated visit record. Validates patient and doctor existence before creation. Cache invalidation occurs for prescriptions and visits.
 
-### 3. Update a Patient Visit Record
-**PUT** `/patient_visit/{pk}`
+- Update prescription (PUT /api/prescriptions/{prescription_id}): Allows partial updates to prescription fields such as drug name, dosage, and duration, followed by cache invalidation.
 
-**Description:** Updates an existing patient visit history record.
+## Medical Report Management
 
-**Path Parameter:**
-- `pk`: Primary key of the patient visit record.
+Reports store medical findings and test results,
 
-**Request Body:** Updated patient visit details.
+- Retrieve all reports (GET /api/reports): Returns all medical reports, cached for 60 seconds.
 
-### 4. Delete a Patient Visit Record
-**DELETE** `/patient_visit/{pk}`
+- Create report (POST /api/reports): Creates a new medical report tied to a patient. Validates input and invalidates related caches.
 
-**Description:** Deletes a specific patient visit history record.
+- Retrieve single report (GET /api/reports/{report_id}): Gets detailed information about a specific report.
 
-**Path Parameter:**
-- `pk`: Primary key of the patient visit record.
+- Delete report (DELETE /api/reports/{report_id}): Deletes a report and invalidates caches.
 
+## Some additional notes on implementation
 
+- Caching Strategy: Frequently accessed GET endpoints use server-side caching to reduce database load and improve response speed. When resources change (via POST, PUT, DELETE), relevant caches are invalidated promptly to maintain data consistency.
 
-## Prescription APIs
+- Authentication and Authorization: Access to all sensitive endpoints requires a valid JWT token sent in the HTTP Authorization header. This ensures that only authenticated medical staff can access or modify data.
 
-### 1. Create a New Prescription
-**POST** `/prescription/`
+- Error Handling: The API consistently uses HTTP status codes to indicate success or failure states, including 400 for client errors (like missing fields), 401 for unauthorized access, 404 for missing resources, and 500 for server errors. Error messages are clear and informative.
 
-**Description:** Creates a new prescription record.
+- Data Formats and Validation: JSON is the standard data format for request and response bodies. Input validation ensures required fields are present and correctly typed before processing.
 
-**Request Body:** Prescription details including `drug_name`, `power`, `duration`, etc.
+- Hypermedia Controls: Some responses embed HATEOAS links that guide clients on available operations for that resource, supporting dynamic and discoverable client interactions.
 
-### 2. Get a Prescription by ID
-**GET** `/prescription/{prescription_id}`
-
-**Description:** Retrieves a prescription record by its ID.
-
-**Path Parameter:**
-- `prescription_id`: ID of the prescription.
-
-### 3. Update a Prescription
-**PUT** `/prescription/{pk}`
-
-**Description:** Updates an existing prescription record.
-
-**Path Parameter:**
-- `pk`: Primary key of the prescription.
-
-**Request Body:** Updated prescription details.
-
-### 4. Delete a Prescription
-**DELETE** `/prescription/{pk}`
-
-**Description:** Deletes a specific prescription record.
-
-**Path Parameter:**
-- `pk`: Primary key of the prescription.
-
-
-## Report Management API
-
-### Endpoints
-
-### 1. Create a New Report
-**POST** `/reports`
-
-**Description:** Creates a new report record.
-
-### 2. Retrieve All Reports
-**GET** `/reports`
-
-**Description:** Retrieves a list of all reports.
-
-### 3. Retrieve a Specific Report
-**GET** `/reports/{report_id}`
-
-**Description:** Retrieves a specific report by its unique ID.
-
-**Path Parameter:**
-- `report_id`: (string) Unique identifier of the report.
-
-### 4. Retrieve All Records for a Specific Patient
-**GET** `/reports/patient/{patient_id}`
-
-**Description:** Retrieves all reports associated with a specific patient ID.
-
-**Path Parameter:**
-- `patient_id`: (string) Unique identifier of the patient.
-
-### 5. Retrieve All Reports Within a Certain Timeline
-**GET** `/reports/timeline`
-
-**Description:** Retrieves all reports created within a specific time range.
-
-**Query Parameters:**
-- `start_date` (string, required): Start date in YYYY-MM-DD format.
-- `end_date` (string, required): End date in YYYY-MM-DD format.
-
-### 6. Retrieve Reports for a Single Patient Within a Specific Timeline
-**GET** `/reports/patient/{patient_id}/timeline`
-
-**Description:** Retrieves reports for a specific patient within a given time range.
-
-**Path Parameter:**
-- `patient_id`: (string) Unique identifier of the patient.
-
-**Query Parameters:**
-- `start_date` (string, required): Start date in YYYY-MM-DD format.
-- `end_date` (string, required): End date in YYYY-MM-DD format.
-
-### 7. Delete a Report
-**DELETE** `/reports/{report_id}`
-
-**Description:** Deletes a specific report by its unique ID.
-
-**Path Parameter:**
-- `report_id`: (string) Unique identifier of the report to delete.
-
-### 8. Search for Reports
-**GET** `/reports/search/{query}`
-
-**Description:** Searches for reports based on specific criteria.
-
-**Path Parameter:**
-- `query`: (string) Search query (e.g., `title:Annual` or `status:published`).
-
-## User Management API
-
-### 1. User Sign Up
-**POST** `/auth/signup`
-
-**Description:** Registers a new user in the system.
-
-### 2. User Login
-**POST** `/auth/login`
-
-**Description:** Authenticates a user and returns an access token.
-
-### 3. Refresh Token
-**POST** `/auth/refresh`
-
-**Description:** Refreshes the access token using a valid refresh token.
-
-### 4. Logout
-**POST** `/auth/logout`
-
-**Description:** Logs out the user and invalidates the tokens.
-
-### 5. Validate Token
-**POST** `/auth/validate`
-
-**Description:** Validates the access token and extracts user details.
-
-### 6. Get User Details
-**GET** `/auth/user/{user_id}`
-
-**Description:** Retrieves details of a specific user.
-
-**Path Parameter:**
-- `user_id`: (string) Unique identifier of the user.
-
-### 7. Delete User
-**DELETE** `/auth/user/{user_id}`
-
-**Description:** Deletes a specific user from the system.
-
-**Path Parameter:**
-- `user_id`: (string) Unique identifier of the user.
-
-### 8. Update User Information
-**PUT** `/auth/user/{user_id}`
-
-**Description:** Updates user information in the system.
-
-**Path Parameter:**
-- `user_id`: (string) Unique identifier of the user.
-
-
+- Statelessness: The API design follows REST principles by ensuring each request contains all necessary information (especially the JWT token). The server does not rely on session state, which facilitates horizontal scaling and stateless client-server communication.
 
 ## Main concepts and relations
 <details>
