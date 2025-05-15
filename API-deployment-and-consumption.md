@@ -84,7 +84,24 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+:pencil2:
+
+ ### Use Cases
+     1. Hospital Administrator
+        - View patient demographics
+        - Monitor visit trends
+        - Track doctor workload
+        - Analyze prescription patterns
+     
+     2. Medical Staff
+        - Check daily visit statistics
+        - View prescription analysis
+        - Monitor patient age distribution
+
+<div align="center">
+  <img src="https://github.com/MufradMahmud19/PRMS/blob/main//images/use_case_diagram.png" alt="PRMS use case diagram" height="400">
+  <p><i>Figure: Use Case Diagram. </p>
+</div>
 
 ---
 
