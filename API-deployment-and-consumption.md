@@ -65,7 +65,9 @@ You must provide a description of the application. You must clarify which are th
 ---
 :pencil2:
 
-The Medical Analytics Dashboard is a web-based client application designed to provide healthcare professionals with real-time insights and analytics about their medical practice. This application serves as a comprehensive visualization tool that helps medical practitioners make data-driven decisions and improve patient care.
+The Medical Analytics Dashboard is a web-based client application designed to provide healthcare professionals with real-time insights and analytics about their medical practice. This application serves as a comprehensive visualization tool that helps medical practitioners make data-driven decisions and improve patient care. 
+
+https://github.com/mdnoman24/PRMS_REACT
 
 ### Goals
 - Provide real-time analytics and insights into patient demographics, visit patterns, and prescription trends
